@@ -1,0 +1,42 @@
+import { AlertTriangle, Home, RefreshCw } from 'lucide-react'
+import { Link, useRouteError } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import { usePageTitle } from '@/hooks/use-page-title'
+import { getErrorMessage } from '@/lib/errors'
+
+/**
+ * Dernier filet de sécurité du site public : si une page lève une erreur
+ * inattendue, on affiche un message clair au lieu d'une page blanche.
+ */
+export function RouteErrorPage() {
+  usePageTitle('Erreur inattendue')
+  const error = useRouteError()
+
+  return (
+    <main className="flex min-h-svh items-center justify-center bg-background px-4 py-16">
+      <div className="w-full max-w-lg space-y-6 text-center">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
+          <AlertTriangle className="size-6" aria-hidden="true" />
+        </span>
+        <div className="space-y-2">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Une erreur inattendue est survenue
+          </h1>
+          <p className="text-muted-foreground">{getErrorMessage(error)}</p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Button type="button" onClick={() => window.location.reload()}>
+            <RefreshCw aria-hidden="true" />
+            Recharger la page
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/">
+              <Home aria-hidden="true" />
+              Retour à l&apos;accueil
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </main>
+  )
+}

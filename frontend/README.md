@@ -1,75 +1,66 @@
-# React + TypeScript + Vite
+# Portfolio JohnnyGoldSoft — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application React du portfolio public et de son tableau de bord d'administration.
+Les données proviennent exclusivement de l'API Laravel située dans `../api`.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript strict, Vite 8
+- Tailwind CSS v4 + shadcn/ui (Radix UI)
+- React Router 7
+- TanStack Query 5 (cache, mutations, invalidations)
+- React Hook Form + Zod
+- Axios (session Sanctum par cookies + CSRF)
+- Police Inter (auto-hébergée via Fontsource)
 
-## React Compiler
+## Démarrage
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+cp .env.example .env.local   # puis ajuster si besoin
+npm run dev                  # http://127.0.0.1:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+L'API doit être démarrée sur `http://127.0.0.1:8000` (`php artisan serve`).
+Ouvrez le site via `http://127.0.0.1:5173` (et non `localhost`) pour que les
+cookies de session Sanctum soient partagés avec l'API.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Variables d'environnement
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Variable       | Rôle                                   | Exemple                        |
+| -------------- | -------------------------------------- | ------------------------------ |
+| `VITE_API_URL` | URL de base de l'API (sans slash final) | `http://127.0.0.1:8000/api/v1` |
 
+Aucun secret ne doit être placé dans une variable `VITE_*` : elles sont incluses
+dans le bundle client.
+
+## Scripts
+
+| Commande          | Rôle                                    |
+| ----------------- | --------------------------------------- |
+| `npm run dev`     | Serveur de développement (HMR)          |
+| `npm run build`   | Vérification TypeScript + build Vite    |
+| `npm run preview` | Prévisualisation du build               |
+| `npm run lint`    | ESLint (React Hooks, Fast Refresh, TS)  |
+
+## Structure
+
+```text
+src/
+  app/          providers, routeur, coquille de routes
+  components/   ui (shadcn), shared, feedback (états vide/erreur/chargement)
+  features/     API + hooks TanStack Query par domaine
+  hooks/        hooks transverses
+  layouts/      PublicLayout, AdminLayout, navigation
+  lib/          utilitaires (erreurs, format, clés de requêtes)
+  pages/        public/ et admin/
+  services/     client Axios centralisé, QueryClient
+  types/        types API et entités
 ```
+
+## Authentification
+
+Connexion par session Sanctum (`/sanctum/csrf-cookie` puis `POST /api/v1/login`).
+Les routes `/admin/*` sont protégées par `RequireAuth` (session + rôle `admin`).
+Aucun compte n'est créé automatiquement : utilisez la commande
+`php artisan admin:create` dans `../api`.

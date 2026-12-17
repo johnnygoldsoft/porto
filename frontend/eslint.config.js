@@ -19,4 +19,13 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Primitives shadcn/ui : elles exportent volontairement des variantes
+    // (`buttonVariants`, `badgeVariants`) et des hooks (`useSidebar`,
+    // `useFormField`) à côté des composants. Règle non pertinente ici.
+    files: ['src/components/ui/**/*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

@@ -1,13 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr" class="h-full">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f1a" media="(prefers-color-scheme: dark)" />
+    <title>JohnnyGoldSoft</title>
+    <script>
+      // Applique le thème enregistré avant le premier rendu (évite tout flash).
+      // Clé et logique identiques à celles de src/components/shared/theme-provider.tsx.
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('johnnygoldsoft-theme')
+          var dark =
+            stored === 'dark' ||
+            (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        } catch (error) {
+          /* stockage indisponible : thème clair par défaut */
+        }
+      })()
+    </script>
   </head>
-  <body>
-    <div id="root"></div>
+  <body class="min-h-full">
+    <div id="root" class="min-h-svh"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
