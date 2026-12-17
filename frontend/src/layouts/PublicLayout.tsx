@@ -17,8 +17,9 @@ import {
 import { usePortfolio } from '@/features/portfolio/hooks'
 import { FALLBACK_SITE_NAME } from '@/lib/constants'
 import { buildWhatsAppUrl } from '@/lib/format'
+import { isSectionEnabled } from '@/lib/sections'
 import { cn } from '@/lib/utils'
-import { publicNavItems } from './public-nav'
+import { publicFooterNavItems, publicNavItems } from './public-nav'
 
 interface SocialLink {
   href: string
@@ -45,6 +46,14 @@ export function PublicLayout() {
   const profile = portfolio?.profile
   const siteName = settings?.site_name ?? FALLBACK_SITE_NAME
   const year = new Date().getFullYear()
+
+  const visibleNavItems = publicNavItems.filter(
+    (item) => !item.section || isSectionEnabled(settings, item.section),
+  )
+  const footerNavItems = publicFooterNavItems.filter(
+    (item) => !item.section || isSectionEnabled(settings, item.section),
+  )
+  const contactEnabled = isSectionEnabled(settings, 'contact')
 
   const socialLinks: SocialLink[] = []
 
@@ -91,7 +100,7 @@ export function PublicLayout() {
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 xl:flex">
-            {publicNavItems.map((item) => (
+            {visibleNavItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -110,9 +119,11 @@ export function PublicLayout() {
 
           <div className="flex items-center gap-1.5">
             <ThemeToggle />
-            <Button asChild className="hidden sm:inline-flex">
-              <Link to="/contact">Discutons de votre projet</Link>
-            </Button>
+            {contactEnabled ? (
+              <Button asChild className="hidden sm:inline-flex">
+                <Link to="/contact">Discutons de votre projet</Link>
+              </Button>
+            ) : null}
 
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
@@ -130,7 +141,7 @@ export function PublicLayout() {
                 </SheetHeader>
 
                 <nav aria-label="Navigation mobile" className="flex flex-col gap-1 px-4">
-                  {publicNavItems.map((item) => (
+                  {visibleNavItems.map((item) => (
                     <NavLink
                       key={item.to}
                       to={item.to}
@@ -147,11 +158,13 @@ export function PublicLayout() {
                   ))}
                 </nav>
 
-                <SheetFooter className="mt-auto">
-                  <Button asChild className="w-full">
-                    <Link to="/contact">Discutons de votre projet</Link>
-                  </Button>
-                </SheetFooter>
+                {contactEnabled ? (
+                  <SheetFooter className="mt-auto">
+                    <Button asChild className="w-full">
+                      <Link to="/contact">Discutons de votre projet</Link>
+                    </Button>
+                  </SheetFooter>
+                ) : null}
               </SheetContent>
             </Sheet>
           </div>
@@ -163,7 +176,7 @@ export function PublicLayout() {
       </main>
 
       <footer className="border-t border-border bg-card">
-        <div className="container-page grid gap-10 py-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="container-page grid gap-10 py-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="max-w-md space-y-3">
             <Link to="/" className="flex items-center gap-2.5 rounded-md">
               <BrandMark name={siteName} logoUrl={settings?.logo_url} />
@@ -178,7 +191,7 @@ export function PublicLayout() {
             <nav aria-label="Navigation de pied de page" className="space-y-3">
               <p className="text-sm font-medium text-foreground">Navigation</p>
               <ul className="space-y-2">
-                {publicNavItems.map((item) => (
+                {footerNavItems.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
@@ -198,7 +211,7 @@ export function PublicLayout() {
                   <li>
                     <a
                       href={`mailto:${profile.email_public}`}
-                      className="rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="rounded-sm text-sm break-all text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {profile.email_public}
                     </a>

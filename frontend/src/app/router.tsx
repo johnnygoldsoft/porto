@@ -24,6 +24,7 @@ import { NotFoundPage } from '@/pages/public/NotFoundPage'
 import { ProjectDetailPage } from '@/pages/public/ProjectDetailPage'
 import { ProjectsPage } from '@/pages/public/ProjectsPage'
 import { RouteErrorPage } from '@/pages/public/RouteErrorPage'
+import { ServicesPage } from '@/pages/public/ServicesPage'
 import { SkillsPage } from '@/pages/public/SkillsPage'
 import { RouteShell } from './RouteShell'
 
@@ -42,6 +43,7 @@ export const router = createBrowserRouter([
           { path: 'formations', element: <EducationsPage /> },
           { path: 'projets', element: <ProjectsPage /> },
           { path: 'projets/:slug', element: <ProjectDetailPage /> },
+          { path: 'services', element: <ServicesPage /> },
           { path: 'contact', element: <ContactPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
