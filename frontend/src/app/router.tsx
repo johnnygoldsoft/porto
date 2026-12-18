@@ -2,19 +2,17 @@ import { createBrowserRouter } from 'react-router-dom'
 import { RequireAuth } from '@/features/auth/RequireAuth'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { PublicLayout } from '@/layouts/PublicLayout'
-import {
-  AdminEducationsPage,
-  AdminExperiencesPage,
-  AdminMessagesPage,
-  AdminProfilePage,
-  AdminProjectsPage,
-  AdminServicesPage,
-  AdminSettingsPage,
-  AdminSkillsPage,
-} from '@/pages/admin/AdminSections'
 import { AdminRouteErrorPage } from '@/pages/admin/AdminRouteErrorPage'
 import { DashboardPage } from '@/pages/admin/DashboardPage'
 import { LoginPage } from '@/pages/admin/LoginPage'
+import { AdminProfilePage } from '@/pages/admin/AdminProfilePage'
+import { AdminProjectsPage } from '@/pages/admin/AdminProjectsPage'
+import { AdminSkillsPage } from '@/pages/admin/AdminSkillsPage'
+import { AdminExperiencesPage } from '@/pages/admin/AdminExperiencesPage'
+import { AdminEducationsPage } from '@/pages/admin/AdminEducationsPage'
+import { AdminServicesPage } from '@/pages/admin/AdminServicesPage'
+import { AdminMessagesPage } from '@/pages/admin/AdminMessagesPage'
+import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage'
 import { AboutPage } from '@/pages/public/AboutPage'
 import { ContactPage } from '@/pages/public/ContactPage'
 import { EducationsPage } from '@/pages/public/EducationsPage'

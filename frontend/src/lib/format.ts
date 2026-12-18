@@ -34,6 +34,14 @@ const LONG_DATE_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
   year: 'numeric',
 })
 
+const DATE_TIME_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+
 /**
  * Formate une date d'API (`YYYY-MM-DD`, `YYYY-MM` ou `YYYY`) en « nov. 2025 »
  * ou « 2022 ». Une valeur libre non reconnue est renvoyée telle quelle.
@@ -106,6 +114,21 @@ export function formatLongDate(value: string | null | undefined): string | null 
   }
 
   return LONG_DATE_FORMATTER.format(date)
+}
+
+/** Date et heure courtes (« 17 déc. 2026, 14:05 ») à partir d'un horodatage ISO. */
+export function formatDateTime(value: string | null | undefined): string | null {
+  if (!value) {
+    return null
+  }
+
+  const date = new Date(value)
+
+  if (Number.isNaN(date.getTime())) {
+    return null
+  }
+
+  return DATE_TIME_FORMATTER.format(date)
 }
 
 /** Identifiant d'ancre sûr à partir d'un libellé (« Web & Mobile » → « web-mobile »). */

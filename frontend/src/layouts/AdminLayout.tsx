@@ -1,4 +1,5 @@
 import { ExternalLink, LogOut } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { BrandMark } from '@/components/shared/BrandMark'
@@ -37,6 +38,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  useSidebar,
 } from '@/components/ui/sidebar'
 import { useCurrentUser, useLogout } from '@/features/auth/hooks'
 import { usePortfolio } from '@/features/portfolio/hooks'
@@ -44,6 +46,18 @@ import { FALLBACK_SITE_NAME } from '@/lib/constants'
 import { getErrorMessage } from '@/lib/errors'
 import { getInitials } from '@/lib/format'
 import { adminNavItems, findAdminPageTitle, isAdminNavItemActive } from './admin-nav'
+
+/** Ferme la navigation mobile (feuille) dès qu'un lien change de page. */
+function CloseMobileSidebarOnNavigate() {
+  const { pathname } = useLocation()
+  const { setOpenMobile } = useSidebar()
+
+  useEffect(() => {
+    setOpenMobile(false)
+  }, [pathname, setOpenMobile])
+
+  return null
+}
 
 /** Coquille du dashboard : sidebar rétractable, fil d'Ariane, menu du compte. */
 export function AdminLayout() {
@@ -71,6 +85,7 @@ export function AdminLayout() {
 
   return (
     <SidebarProvider>
+      <CloseMobileSidebarOnNavigate />
       <Sidebar collapsible="icon">
         <SidebarHeader>
           <SidebarMenu>

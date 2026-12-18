@@ -89,7 +89,7 @@ class ProjectController extends ApiController
 
         $project = Project::query()->create($data);
 
-        if ($request->exists('technologies')) {
+        if ($request->exists('technologies') || $request->boolean('technologies_present')) {
             $this->syncTechnologies($project, (array) $request->input('technologies', []));
         }
 
@@ -154,7 +154,7 @@ class ProjectController extends ApiController
         $project->fill($data);
         $project->save();
 
-        if ($request->exists('technologies')) {
+        if ($request->exists('technologies') || $request->boolean('technologies_present')) {
             $this->syncTechnologies($project, (array) $request->input('technologies', []));
         }
 

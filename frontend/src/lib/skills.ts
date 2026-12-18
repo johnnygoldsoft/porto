@@ -22,17 +22,17 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Outils: Wrench,
 }
 
-export interface SkillGroup {
+export interface SkillGroup<T extends Skill = Skill> {
   category: string
-  skills: Skill[]
+  skills: T[]
 }
 
 /**
  * Regroupe les compétences par catégorie en respectant l'ordre recommandé ;
  * les catégories supplémentaires sont ajoutées par ordre alphabétique.
  */
-export function groupSkillsByCategory(skills: Skill[]): SkillGroup[] {
-  const groups = new Map<string, Skill[]>()
+export function groupSkillsByCategory<T extends Skill>(skills: T[]): SkillGroup<T>[] {
+  const groups = new Map<string, T[]>()
 
   for (const skill of skills) {
     const category = skill.category.trim() || 'Autres'

@@ -43,6 +43,9 @@ const ICONS: Record<string, LucideIcon> = {
   wrench: Wrench,
 }
 
+/** Noms d'icônes reconnus, proposés comme aide à la saisie dans l'administration. */
+export const AVAILABLE_ICON_NAMES = Object.keys(ICONS)
+
 /** Renvoie l'icône Lucide correspondant au nom fourni, ou `null` si inconnue. */
 export function resolveIcon(name: string | null | undefined): LucideIcon | null {
   if (!name) {

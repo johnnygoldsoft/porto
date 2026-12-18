@@ -41,7 +41,7 @@ export const queryKeys = {
     profile: ['admin', 'profile'] as const,
     projects: {
       all: ['admin', 'projects'] as const,
-      list: (filters: Record<string, unknown> = {}) => ['admin', 'projects', 'list', filters] as const,
+      list: (filters: object = {}) => ['admin', 'projects', 'list', filters] as const,
       detail: (id: number) => ['admin', 'projects', 'detail', id] as const,
     },
     skills: ['admin', 'skills'] as const,
@@ -51,7 +51,7 @@ export const queryKeys = {
     technologies: ['admin', 'technologies'] as const,
     messages: {
       all: ['admin', 'messages'] as const,
-      list: (filters: Record<string, unknown> = {}) => ['admin', 'messages', 'list', filters] as const,
+      list: (filters: object = {}) => ['admin', 'messages', 'list', filters] as const,
       detail: (id: number) => ['admin', 'messages', 'detail', id] as const,
     },
     settings: ['admin', 'settings'] as const,
