@@ -184,7 +184,7 @@ export function AboutPage() {
                 titleId="about-values-heading"
                 title="Ce qui guide chaque projet"
               />
-              <ul className="grid gap-4 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {VALUES.map((value) => (
                   <li key={value.title}>
                     <Card className="h-full gap-3 p-5 shadow-soft">
@@ -211,6 +211,8 @@ export function AboutPage() {
                   <img
                     src={profile.avatar_url}
                     alt={`Portrait de ${profile.full_name}`}
+                    loading="lazy"
+                    decoding="async"
                     className="size-16 shrink-0 rounded-xl border border-border object-cover"
                   />
                 ) : (

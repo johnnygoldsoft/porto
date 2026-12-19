@@ -7,6 +7,7 @@ import {
   MapPin,
   UserRound,
 } from 'lucide-react'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { EmptyState } from '@/components/feedback/EmptyState'
 import { QueryError } from '@/components/feedback/QueryError'
@@ -24,6 +25,7 @@ import { usePageMeta } from '@/hooks/use-page-meta'
 import { getInitials } from '@/lib/format'
 import { isSectionEnabled } from '@/lib/sections'
 import { getCategoryIcon, groupSkillsByCategory } from '@/lib/skills'
+import { buildPortfolioJsonLd } from '@/lib/structured-data'
 
 function HomeHeroSkeleton() {
   return (
@@ -56,7 +58,7 @@ function HomePageSkeleton() {
           <Skeleton className="h-8 w-72 max-w-full" />
           <Skeleton className="h-4 w-full max-w-xl" />
         </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }, (_, index) => (
             <Skeleton key={index} className="h-40 rounded-xl" />
           ))}
@@ -68,10 +70,16 @@ function HomePageSkeleton() {
 
 export function HomePage() {
   const { data, isPending, isError, error, refetch } = usePortfolio()
+  const jsonLd = useMemo(
+    () => (data ? buildPortfolioJsonLd(data, `${window.location.origin}/`) : null),
+    [data],
+  )
 
   usePageMeta({
     title: data?.profile?.seo_title ?? data?.settings.seo_global_title ?? data?.settings.site_name,
     description: data?.profile?.seo_description ?? data?.settings.seo_global_description,
+    image: data?.profile?.avatar_url ?? data?.settings.logo_url,
+    jsonLd,
   })
 
   if (isPending) {
@@ -186,6 +194,7 @@ export function HomePage() {
                   <img
                     src={profile.avatar_url}
                     alt={`Portrait de ${profile.full_name}`}
+                    decoding="async"
                     className="size-full object-cover"
                   />
                 ) : (
@@ -220,7 +229,7 @@ export function HomePage() {
             />
 
             <div className="space-y-6">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-xl border border-border bg-card p-5 shadow-soft">
                   <p className="flex items-center gap-2 text-sm font-medium text-foreground">
                     <MapPin className="size-4 text-primary" aria-hidden="true" />
@@ -278,7 +287,7 @@ export function HomePage() {
               }
             />
 
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {skillGroups.map((group) => {
                 const Icon = getCategoryIcon(group.category)
                 const preview = group.skills.slice(0, 4)
@@ -338,7 +347,7 @@ export function HomePage() {
             />
 
             {highlightedProjects.length > 0 ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {highlightedProjects.map((project) => (
                   <ProjectCard key={project.id} project={project} />
                 ))}
@@ -404,7 +413,7 @@ export function HomePage() {
               }
             />
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
                 <ServiceCard key={service.id} service={service} />
               ))}

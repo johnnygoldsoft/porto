@@ -1,0 +1,5 @@
+# Le tableau de bord d'administration ne doit jamais être indexé.
+User-agent: *
+Disallow: /admin
+Disallow: /admin/
+Allow: /

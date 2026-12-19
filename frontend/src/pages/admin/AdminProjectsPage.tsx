@@ -201,7 +201,7 @@ export function AdminProjectsPage() {
 
       <Card className="mb-5 shadow-soft">
         <CardContent className="px-4 py-4 sm:px-6">
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             <div className="space-y-1.5 md:col-span-2">
               <Label htmlFor="projects-search">Recherche</Label>
               <div className="relative">
@@ -331,6 +331,8 @@ export function AdminProjectsPage() {
                           <img
                             src={project.cover_image_url}
                             alt={`Couverture de ${project.title}`}
+                            loading="lazy"
+                            decoding="async"
                             className="hidden aspect-[16/10] w-28 shrink-0 rounded-lg border border-border object-cover sm:block"
                           />
                         ) : (

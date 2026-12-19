@@ -1,7 +1,8 @@
 import { ExternalLink, LogOut } from 'lucide-react'
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
+import { PageLoader } from '@/components/feedback/PageLoader'
 import { BrandMark } from '@/components/shared/BrandMark'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -42,6 +43,7 @@ import {
 } from '@/components/ui/sidebar'
 import { useCurrentUser, useLogout } from '@/features/auth/hooks'
 import { usePortfolio } from '@/features/portfolio/hooks'
+import { useNoindex } from '@/hooks/use-page-meta'
 import { FALLBACK_SITE_NAME } from '@/lib/constants'
 import { getErrorMessage } from '@/lib/errors'
 import { getInitials } from '@/lib/format'
@@ -61,6 +63,8 @@ function CloseMobileSidebarOnNavigate() {
 
 /** Coquille du dashboard : sidebar rétractable, fil d'Ariane, menu du compte. */
 export function AdminLayout() {
+  useNoindex()
+
   const { data: user } = useCurrentUser()
   const { data: portfolio } = usePortfolio()
   const logout = useLogout()
@@ -142,7 +146,7 @@ export function AdminLayout() {
         <SidebarRail />
       </Sidebar>
 
-      <SidebarInset>
+      <SidebarInset tabIndex={-1} className="focus:outline-none">
         <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-2 border-b border-border bg-background px-4 sm:px-6">
           <SidebarTrigger className="-ml-1" aria-label="Afficher ou masquer la navigation" />
           <Separator orientation="vertical" className="mx-1 data-[orientation=vertical]:h-5" />
@@ -198,7 +202,9 @@ export function AdminLayout() {
         </header>
 
         <div className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
-          <Outlet />
+          <Suspense fallback={<PageLoader label="Chargement de la page…" className="min-h-[50svh]" />}>
+            <Outlet />
+          </Suspense>
         </div>
       </SidebarInset>
     </SidebarProvider>

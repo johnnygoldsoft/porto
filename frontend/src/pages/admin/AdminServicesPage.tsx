@@ -184,7 +184,7 @@ function ServiceFormDialog({ service, onClose }: ServiceFormDialogProps) {
       submitLabel={isEdit ? 'Enregistrer les modifications' : 'Créer le service'}
     >
       <Form {...form}>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="title"
@@ -233,7 +233,7 @@ function ServiceFormDialog({ service, onClose }: ServiceFormDialogProps) {
           )}
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="icon"
@@ -447,7 +447,7 @@ function CollaborationTermsForm({ terms }: { terms: CollaborationTerms }) {
       <CardContent className="px-5 sm:px-6">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-5">
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {TERM_FIELDS.map((termField) => (
                 <FormField
                   key={termField.name}

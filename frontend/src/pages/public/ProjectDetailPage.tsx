@@ -3,11 +3,10 @@ import {
   CalendarDays,
   CircleCheck,
   ExternalLink,
-  FolderKanban,
   Star,
 } from 'lucide-react'
+import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { EmptyState } from '@/components/feedback/EmptyState'
 import { QueryError } from '@/components/feedback/QueryError'
 import { CtaBanner } from '@/components/public/CtaBanner'
 import { RichText } from '@/components/shared/RichText'
@@ -33,6 +32,7 @@ import { FALLBACK_SITE_NAME } from '@/lib/constants'
 import { toApiError } from '@/lib/errors'
 import { formatLongDate, isSafeHttpUrl } from '@/lib/format'
 import { isSectionEnabled } from '@/lib/sections'
+import { buildProjectJsonLd } from '@/lib/structured-data'
 import type { ProjectImage } from '@/types/entities'
 
 function ProjectDetailSkeleton() {
@@ -49,7 +49,7 @@ function ProjectDetailSkeleton() {
       </div>
       <div className="container-page space-y-8 py-16">
         <Skeleton className="aspect-video w-full rounded-2xl" />
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
           <div className="space-y-4">
             <Skeleton className="h-7 w-56" />
             <Skeleton className="h-4 w-full" />
@@ -66,22 +66,20 @@ function ProjectDetailSkeleton() {
 function ProjectNotFound() {
   return (
     <section className="section-padding">
-      <div className="container-page">
-        <EmptyState
-          icon={FolderKanban}
-          title="Projet introuvable"
-          description="Ce projet n'existe pas ou n'est plus publié."
-          action={
-            <div className="flex flex-wrap justify-center gap-3">
-              <Button asChild>
-                <Link to="/projets">Retour aux projets</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link to="/">Accueil</Link>
-              </Button>
-            </div>
-          }
-        />
+      <div className="container-page flex max-w-2xl flex-col items-start">
+        <p className="text-sm font-medium text-primary">Erreur 404</p>
+        <h1 className="mt-2 text-3xl sm:text-4xl">Projet introuvable</h1>
+        <p className="mt-4 text-muted-foreground">
+          Ce projet n&apos;existe pas ou n&apos;est plus publié.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild>
+            <Link to="/projets">Retour aux projets</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/">Accueil</Link>
+          </Button>
+        </div>
       </div>
     </section>
   )
@@ -95,6 +93,13 @@ export function ProjectDetailPage() {
 
   const siteName = portfolio?.settings.site_name ?? FALLBACK_SITE_NAME
   const notFound = isError && toApiError(error).isNotFound
+  const jsonLd = useMemo(
+    () =>
+      project
+        ? buildProjectJsonLd(project, `${window.location.origin}/projets/${project.slug}`)
+        : null,
+    [project],
+  )
 
   usePageMeta({
     title: project
@@ -105,6 +110,10 @@ export function ProjectDetailPage() {
     description: project
       ? project.meta_description || project.excerpt
       : (portfolio?.settings.seo_global_description ?? ''),
+    image: project?.cover_image_url,
+    type: 'article',
+    noindex: notFound,
+    jsonLd,
   })
 
   if (portfolio && !isSectionEnabled(portfolio.settings, 'projects')) {
@@ -234,12 +243,13 @@ export function ProjectDetailPage() {
                 <img
                   src={project.cover_image_url}
                   alt={`Couverture du projet ${project.title}`}
+                  decoding="async"
                   className="aspect-video w-full object-cover"
                 />
               </figure>
             ) : null}
 
-            <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
               <div className="min-w-0 space-y-12">
                 <section aria-labelledby="project-description-heading" className="space-y-4">
                   <h2 id="project-description-heading" className="text-2xl">
@@ -253,7 +263,7 @@ export function ProjectDetailPage() {
                     <h2 id="project-gallery-heading" className="text-2xl">
                       Galerie
                     </h2>
-                    <ul className="grid gap-4 sm:grid-cols-2">
+                    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       {gallery.map((image, index) => {
                         const caption = image.alt_text?.trim()
 

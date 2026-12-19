@@ -66,8 +66,14 @@ export function ExperiencesPage() {
     <>
       <PageHeader title="Expériences" description={PAGE_DESCRIPTION} />
 
-      <section className="section-padding" aria-label="Parcours professionnel">
+      <section
+        className="section-padding"
+        aria-labelledby="experiences-list-heading"
+      >
         <div className="container-page">
+          <h2 id="experiences-list-heading" className="sr-only">
+            Parcours professionnel
+          </h2>
           {experiences.length === 0 ? (
             <EmptyState
               icon={Briefcase}

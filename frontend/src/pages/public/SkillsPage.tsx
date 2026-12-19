@@ -95,7 +95,7 @@ export function SkillsPage() {
                 </nav>
               ) : null}
 
-              <div className="grid items-start gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
                 {groups.map((group) => {
                   const CategoryIcon = getCategoryIcon(group.category)
                   const headingId = `${slugify(group.category)}-title`

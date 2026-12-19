@@ -344,7 +344,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5 px-5 sm:px-6">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField
                 control={form.control}
                 name="full_name"
@@ -374,7 +374,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField
                 control={form.control}
                 name="brand_name"
@@ -467,7 +467,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5 px-5 sm:px-6">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField
                 control={form.control}
                 name="location"
@@ -502,7 +502,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField
                 control={form.control}
                 name="email_public"
@@ -532,7 +532,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
               />
             </div>
 
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
               <FormField
                 control={form.control}
                 name="github_url"
@@ -587,7 +587,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6 px-5 sm:px-6">
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="space-y-3">
                 <div className="space-y-0.5">
                   <Label htmlFor="profile-avatar">Photo de profil</Label>
@@ -601,6 +601,8 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
                     <img
                       src={shownAvatarUrl}
                       alt="Aperçu de la photo de profil"
+                      loading="lazy"
+                      decoding="async"
                       className="size-20 shrink-0 rounded-full border border-border object-cover"
                     />
                   ) : (

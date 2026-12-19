@@ -21,6 +21,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { useCurrentUser, useLogin } from '@/features/auth/hooks'
 import { usePortfolio } from '@/features/portfolio/hooks'
+import { useNoindex } from '@/hooks/use-page-meta'
 import { usePageTitle } from '@/hooks/use-page-title'
 import { FALLBACK_SITE_NAME } from '@/lib/constants'
 import { toApiError } from '@/lib/errors'
@@ -38,6 +39,7 @@ type LoginFormValues = z.infer<typeof loginSchema>
 
 export function LoginPage() {
   usePageTitle('Connexion — Administration')
+  useNoindex()
 
   const { data: user, isPending: isSessionPending } = useCurrentUser()
   const { data: portfolio } = usePortfolio()

@@ -813,6 +813,8 @@ export function ProjectFormDialog({ project, onClose }: ProjectFormDialogProps) 
                   <img
                     src={shownCoverUrl}
                     alt="Aperçu de l'image de couverture"
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-[16/9] w-full max-w-md rounded-lg border border-border object-cover"
                   />
                 ) : (
@@ -915,6 +917,8 @@ export function ProjectFormDialog({ project, onClose }: ProjectFormDialogProps) 
                               <img
                                 src={image.url}
                                 alt={image.alt_text || `Image de la galerie de ${project.title}`}
+                                loading="lazy"
+                                decoding="async"
                                 className="aspect-[4/3] w-full object-cover"
                               />
                             ) : (

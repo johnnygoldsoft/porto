@@ -425,7 +425,7 @@ function SettingsForm({ settings }: { settings: SiteSettings }) {
 
             <Separator />
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="space-y-3">
                 <div className="space-y-0.5">
                   <Label htmlFor="settings-logo">Logo</Label>
@@ -439,6 +439,8 @@ function SettingsForm({ settings }: { settings: SiteSettings }) {
                     <img
                       src={shownLogoUrl}
                       alt="Aperçu du logo"
+                      loading="lazy"
+                      decoding="async"
                       className="max-h-full max-w-full object-contain"
                     />
                   ) : (
@@ -496,6 +498,8 @@ function SettingsForm({ settings }: { settings: SiteSettings }) {
                     <img
                       src={shownFaviconUrl}
                       alt="Aperçu du favicon"
+                      loading="lazy"
+                      decoding="async"
                       className="size-10 rounded-md object-contain"
                     />
                   ) : (
@@ -674,7 +678,7 @@ export function AdminSettingsPage() {
       ) : null}
 
       {isPending ? (
-        <div className="grid gap-6 xl:grid-cols-3" aria-busy="true" aria-label="Chargement des paramètres">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-3" aria-busy="true" aria-label="Chargement des paramètres">
           <div className="space-y-6 xl:col-span-2">
             <Skeleton className="h-48 rounded-xl" />
             <Skeleton className="h-80 rounded-xl" />
@@ -685,7 +689,7 @@ export function AdminSettingsPage() {
       ) : null}
 
       {data ? (
-        <div className="grid gap-6 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
           <div className="xl:col-span-2">
             <SettingsForm settings={data} />
           </div>

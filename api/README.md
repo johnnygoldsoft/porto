@@ -1,59 +1,137 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portfolio JohnnyGoldSoft — API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API REST **Laravel 12** (PHP 8.2+) du portfolio et de son dashboard d'administration.
+Authentification SPA par cookies de session **Laravel Sanctum** + CSRF, contenu et médias
+stockés en MySQL et sur le disque `public`.
 
-## About Laravel
+## Installation locale
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+```bash
+composer install
+cp .env.example .env          # PowerShell : Copy-Item .env.example .env
+php artisan key:generate
+```
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Créez la base `johnnygold_portfolio` (`utf8mb4`), vérifiez les identifiants MySQL dans `.env`,
+puis :
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+php artisan migrate --seed    # schéma + contenu de démonstration (profil, compétences, etc.)
+php artisan storage:link      # lien public/storage -> storage/app/public
+php artisan admin:create      # crée le compte administrateur (aucun compte par défaut)
+php artisan serve             # http://127.0.0.1:8000
+```
 
-## Learning Laravel
+Le seed crée le profil, les paramètres du site et les contenus de démonstration (compétences,
+expériences, formations, services) mais aucun projet, message ni utilisateur.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Compte administrateur
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+php artisan admin:create
+php artisan admin:create --name="Prénom Nom" --email="vous@exemple.com"
+```
 
-## Laravel Sponsors
+La commande demande le mot de passe (10 caractères minimum) avec confirmation. Si un compte
+existe déjà avec cet email, son nom, son mot de passe et son rôle `admin` sont mis à jour.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Variables d'environnement
 
-### Premium Partners
+Voir `.env.example` pour la liste complète. Variables clés :
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Variable | Rôle | Local |
+| -------- | ---- | ----- |
+| `APP_ENV` / `APP_DEBUG` | mode Laravel | `local` / `true` |
+| `APP_URL` | URL publique de l'API (base des URL `/storage/...`) | `http://127.0.0.1:8000` |
+| `APP_LOCALE` / `APP_FALLBACK_LOCALE` | langue de validation / repli | `fr` / `en` |
+| `DB_*` | connexion MySQL | `johnnygold_portfolio` sur `127.0.0.1:3306` |
+| `FRONTEND_URL` | URL du frontend | `http://127.0.0.1:5173` |
+| `SANCTUM_STATEFUL_DOMAINS` | hôtes frontend autorisés (sans schéma) | `localhost:5173,127.0.0.1:5173,localhost,127.0.0.1:8000` |
+| `CORS_ALLOWED_ORIGINS` | origines CORS avec schéma | `http://127.0.0.1:5173,http://localhost:5173` |
+| `SESSION_DRIVER` | sessions | `database` |
+| `SESSION_DOMAIN` / `SESSION_SECURE_COOKIE` | cookie de session | `null` en local, `.exemple.com` + `true` en production |
+| `CACHE_STORE` / `QUEUE_CONNECTION` | cache et files | `database` |
+| `FILESYSTEM_DISK` | disque des médias | `public` |
+| `MAIL_*` | e-mails (non utilisés par le formulaire de contact actuel) | `MAIL_MAILER=log` |
 
-## Contributing
+`config/cors.php` lit `CORS_ALLOWED_ORIGINS` et autorise les credentials. Les cookies de session
+et le cookie CSRF Sanctum (`GET /sanctum/csrf-cookie`) nécessitent que le frontend soit servi
+depuis un hôte listé dans `SANCTUM_STATEFUL_DOMAINS` et que les requêtes XHR envoient les
+credentials (`withCredentials`).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Routes API (`/api/v1`)
 
-## Code of Conduct
+### Public
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Méthode | Route | Description |
+| ------- | ----- | ----------- |
+| `GET` | `/portfolio` | Agrégat complet du portfolio (profil, réglages, sections, contenus, projets) |
+| `GET` | `/profile` | Profil public |
+| `GET` | `/projects` | Projets publiés paginés — filtres `category`, `technology`, `featured`, `search` ; `per_page` (1–50), `page` |
+| `GET` | `/projects/{slug}` | Détail d'un projet publié (galerie, technologies) — `404` si absent ou non publié |
+| `GET` | `/skills` | Compétences groupées par catégorie |
+| `GET` | `/experiences` | Expériences professionnelles |
+| `GET` | `/educations` | Formations et certifications |
+| `GET` | `/services` | Services |
+| `POST` | `/contact` | Formulaire de contact (honeypot `website`, validation, throttle 5/min par IP) |
 
-## Security Vulnerabilities
+### Authentification SPA
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Méthode | Route | Description |
+| ------- | ----- | ----------- |
+| `GET` | `/sanctum/csrf-cookie` | Émet les cookies de session et `XSRF-TOKEN` |
+| `POST` | `/login` | Connexion (email + mot de passe, throttle dédié) |
+| `GET` | `/user` | Administrateur connecté (`401` si aucune session) |
+| `POST` | `/logout` | Déconnexion et invalidation de la session |
 
-## License
+### Administration (`auth:sanctum` + `can:access-admin`)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Toutes les routes ci-dessous sont préfixées par `/api/v1/admin` :
+
+- `GET /dashboard` : indicateurs (projets, messages, compétences, expériences, formations,
+  services) et derniers messages / projets ;
+- `GET /profile`, `PUT /profile` : lecture et mise à jour du profil (identité, contacts, bio,
+  médias) ;
+- `GET /projects`, `POST /projects`, `GET /projects/{project}`, `PUT /projects/{project}`,
+  `DELETE /projects/{project}` : CRUD des projets (multipart avec `_method=put` pour la mise à
+  jour des médias) ; `PATCH /projects/{project}/publish`, `PATCH /projects/{project}/feature` ;
+  `POST /projects/{project}/images`, `DELETE /projects/{project}/images/{image}` ;
+- `apiResource` : `/skills`, `/experiences`, `/educations`, `/services` ;
+- `GET /technologies` : liste des technologies (synchronisation des projets) ;
+- `GET /messages`, `GET /messages/{message}`, `PATCH /messages/{message}/read`,
+  `PATCH /messages/{message}/archive`, `DELETE /messages/{message}` ;
+- `GET /settings`, `PUT /settings` : paramètres du site (nom, SEO global, logo, favicon, sections
+  activées, pied de page, modalités de collaboration).
+
+### Format des réponses
+
+Succès : `{ "data": ..., "message": "..." }`.
+Erreurs de validation (`422`) : `{ "message": "...", "errors": { "champ": ["..."] } }` avec des
+messages en français (`lang/fr/validation.php`, `APP_LOCALE=fr`).
+Ressource introuvable : `404` `{ "data": null, "message": "Ressource introuvable." }`.
+Limite de débit : `429` `{ "data": null, "message": "Trop de tentatives. Veuillez réessayer..." }`.
+
+## Tests et qualité
+
+```bash
+php artisan test            # 49 tests PHPUnit (base SQLite en mémoire, cf. phpunit.xml)
+vendor/bin/pint --test      # vérification du style (Laravel Pint)
+vendor/bin/pint             # correction automatique
+```
+
+Couverture fonctionnelle : API publique (portfolio, projets, contenus, contact, honeypot,
+throttle), authentification et contrôle d'accès admin, CRUD et médias d'administration,
+paramètres du site, commande `admin:create`.
+
+## Médias
+
+Les fichiers uploadés sont stockés dans `storage/app/public` (dossiers `avatars`, `cv`,
+`projects`, `settings`, etc.) et exposés via le lien `public/storage` créé par
+`php artisan storage:link`. Leur URL publique est résolue par `App\Support\Media` à partir de
+`APP_URL`.
+
+## Déploiement
+
+La procédure complète de production (variables `.env`, `composer install --no-dev`, migrations,
+`storage:link`, `optimize`, permissions, Nginx, HTTPS/cookies, CORS/Sanctum, checklist) est
+décrite dans la section « Déploiement en production » du [README racine](../README.md).

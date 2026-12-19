@@ -109,7 +109,7 @@ export function ServicesPage() {
                     title="Domaines d’intervention"
                     description="Des prestations concrètes, du développement d’applications à l’administration système."
                   />
-                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {services.map((service) => (
                       <ServiceCard key={service.id} service={service} />
                     ))}
@@ -126,7 +126,7 @@ export function ServicesPage() {
                     description="Ces informations sont fournies à titre indicatif et peuvent être ajustées selon la nature et l’ampleur du projet."
                   />
 
-                  <dl className="grid gap-4 sm:grid-cols-2">
+                  <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {terms.map((definition) => {
                       const value = settings.collaboration_terms[definition.key]
 

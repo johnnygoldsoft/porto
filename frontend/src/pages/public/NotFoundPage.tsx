@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { usePageTitle } from '@/hooks/use-page-title'
+import { usePageMeta } from '@/hooks/use-page-meta'
 
 export function NotFoundPage() {
-  usePageTitle('Page introuvable')
+  usePageMeta({
+    title: 'Page introuvable',
+    description: "La page demandée n'existe pas ou n'est plus disponible.",
+    noindex: true,
+  })
 
   return (
     <section className="section-padding">

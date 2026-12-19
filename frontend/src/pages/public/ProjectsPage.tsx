@@ -97,7 +97,7 @@ function ProjectsPageSkeleton() {
       <PageHeader title="Projets" description={PAGE_DESCRIPTION} />
       <div className="container-page py-16 lg:py-24">
         <div
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           aria-busy="true"
           aria-label="Chargement des projets"
         >
@@ -218,8 +218,11 @@ export function ProjectsPage() {
     <>
       <PageHeader title="Projets" description={PAGE_DESCRIPTION} />
 
-      <section className="section-padding" aria-label="Liste des projets publiés">
+      <section className="section-padding" aria-labelledby="projects-list-heading">
         <div className="container-page space-y-8">
+          <h2 id="projects-list-heading" className="sr-only">
+            Liste des projets publiés
+          </h2>
           <div ref={listTopRef} className="scroll-mt-24" />
 
           {showFilters ? (
@@ -258,7 +261,7 @@ export function ProjectsPage() {
                   </div>
                 </form>
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:flex lg:items-end">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:flex lg:items-end">
                   {categories.length > 1 ? (
                     <div className="space-y-2">
                       <Label htmlFor="projects-category">Catégorie</Label>
@@ -328,7 +331,7 @@ export function ProjectsPage() {
             />
           ) : isProjectsPending || !projectsPage ? (
             <div
-              className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
               aria-busy="true"
               aria-label="Chargement des projets"
             >

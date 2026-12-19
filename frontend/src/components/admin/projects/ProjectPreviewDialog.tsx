@@ -66,6 +66,8 @@ export function ProjectPreviewDialog({ open, onOpenChange, data }: ProjectPrevie
             <img
               src={data.coverUrl}
               alt={`Image de couverture de ${title}`}
+              loading="lazy"
+              decoding="async"
               className="aspect-[16/9] w-full rounded-lg border border-border object-cover"
             />
           ) : (

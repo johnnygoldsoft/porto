@@ -1,6 +1,7 @@
 import { Globe, Mail, Menu, MessageCircle, Phone } from 'lucide-react'
-import { useState, type ComponentType } from 'react'
+import { Suspense, useState, type ComponentType } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { PageLoader } from '@/components/feedback/PageLoader'
 import { BrandMark } from '@/components/shared/BrandMark'
 import { GitHubIcon, LinkedInIcon } from '@/components/shared/SocialIcons'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
@@ -171,8 +172,10 @@ export function PublicLayout() {
         </div>
       </header>
 
-      <main id="contenu" className="flex-1">
-        <Outlet />
+      <main id="contenu" tabIndex={-1} className="flex-1 focus:outline-none">
+        <Suspense fallback={<PageLoader label="Chargement de la page…" className="min-h-[60svh]" />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className="border-t border-border bg-card">

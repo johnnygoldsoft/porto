@@ -1,30 +1,73 @@
+/* eslint-disable react-refresh/only-export-components -- fichier de configuration du routeur (pas un module de composants). */
+import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { RequireAuth } from '@/features/auth/RequireAuth'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { PublicLayout } from '@/layouts/PublicLayout'
 import { AdminRouteErrorPage } from '@/pages/admin/AdminRouteErrorPage'
-import { DashboardPage } from '@/pages/admin/DashboardPage'
-import { LoginPage } from '@/pages/admin/LoginPage'
-import { AdminProfilePage } from '@/pages/admin/AdminProfilePage'
-import { AdminProjectsPage } from '@/pages/admin/AdminProjectsPage'
-import { AdminSkillsPage } from '@/pages/admin/AdminSkillsPage'
-import { AdminExperiencesPage } from '@/pages/admin/AdminExperiencesPage'
-import { AdminEducationsPage } from '@/pages/admin/AdminEducationsPage'
-import { AdminServicesPage } from '@/pages/admin/AdminServicesPage'
-import { AdminMessagesPage } from '@/pages/admin/AdminMessagesPage'
-import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage'
-import { AboutPage } from '@/pages/public/AboutPage'
-import { ContactPage } from '@/pages/public/ContactPage'
-import { EducationsPage } from '@/pages/public/EducationsPage'
-import { ExperiencesPage } from '@/pages/public/ExperiencesPage'
-import { HomePage } from '@/pages/public/HomePage'
-import { NotFoundPage } from '@/pages/public/NotFoundPage'
-import { ProjectDetailPage } from '@/pages/public/ProjectDetailPage'
-import { ProjectsPage } from '@/pages/public/ProjectsPage'
 import { RouteErrorPage } from '@/pages/public/RouteErrorPage'
-import { ServicesPage } from '@/pages/public/ServicesPage'
-import { SkillsPage } from '@/pages/public/SkillsPage'
 import { RouteShell } from './RouteShell'
+
+// Code-splitting par route : chaque page est chargée à la demande via un
+// chunk séparé (voir les fallbacks Suspense dans RouteShell et les layouts).
+const HomePage = lazy(() => import('@/pages/public/HomePage').then((m) => ({ default: m.HomePage })))
+const AboutPage = lazy(() =>
+  import('@/pages/public/AboutPage').then((m) => ({ default: m.AboutPage })),
+)
+const SkillsPage = lazy(() =>
+  import('@/pages/public/SkillsPage').then((m) => ({ default: m.SkillsPage })),
+)
+const ExperiencesPage = lazy(() =>
+  import('@/pages/public/ExperiencesPage').then((m) => ({ default: m.ExperiencesPage })),
+)
+const EducationsPage = lazy(() =>
+  import('@/pages/public/EducationsPage').then((m) => ({ default: m.EducationsPage })),
+)
+const ProjectsPage = lazy(() =>
+  import('@/pages/public/ProjectsPage').then((m) => ({ default: m.ProjectsPage })),
+)
+const ProjectDetailPage = lazy(() =>
+  import('@/pages/public/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })),
+)
+const ServicesPage = lazy(() =>
+  import('@/pages/public/ServicesPage').then((m) => ({ default: m.ServicesPage })),
+)
+const ContactPage = lazy(() =>
+  import('@/pages/public/ContactPage').then((m) => ({ default: m.ContactPage })),
+)
+const NotFoundPage = lazy(() =>
+  import('@/pages/public/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+)
+const LoginPage = lazy(() =>
+  import('@/pages/admin/LoginPage').then((m) => ({ default: m.LoginPage })),
+)
+const DashboardPage = lazy(() =>
+  import('@/pages/admin/DashboardPage').then((m) => ({ default: m.DashboardPage })),
+)
+const AdminProfilePage = lazy(() =>
+  import('@/pages/admin/AdminProfilePage').then((m) => ({ default: m.AdminProfilePage })),
+)
+const AdminProjectsPage = lazy(() =>
+  import('@/pages/admin/AdminProjectsPage').then((m) => ({ default: m.AdminProjectsPage })),
+)
+const AdminSkillsPage = lazy(() =>
+  import('@/pages/admin/AdminSkillsPage').then((m) => ({ default: m.AdminSkillsPage })),
+)
+const AdminExperiencesPage = lazy(() =>
+  import('@/pages/admin/AdminExperiencesPage').then((m) => ({ default: m.AdminExperiencesPage })),
+)
+const AdminEducationsPage = lazy(() =>
+  import('@/pages/admin/AdminEducationsPage').then((m) => ({ default: m.AdminEducationsPage })),
+)
+const AdminServicesPage = lazy(() =>
+  import('@/pages/admin/AdminServicesPage').then((m) => ({ default: m.AdminServicesPage })),
+)
+const AdminMessagesPage = lazy(() =>
+  import('@/pages/admin/AdminMessagesPage').then((m) => ({ default: m.AdminMessagesPage })),
+)
+const AdminSettingsPage = lazy(() =>
+  import('@/pages/admin/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage })),
+)
 
 export const router = createBrowserRouter([
   {

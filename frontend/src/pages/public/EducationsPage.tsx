@@ -47,7 +47,7 @@ function EducationGroup({ id, title, description, icon: Icon, items, emptyLabel 
           {emptyLabel}
         </p>
       ) : (
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {items.map((item) => {
             const period = formatPeriod(item.start_date, item.end_date)
 

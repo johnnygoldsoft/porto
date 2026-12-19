@@ -1,7 +1,7 @@
 import { AlertTriangle, Home, RefreshCw } from 'lucide-react'
 import { Link, useRouteError } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { usePageTitle } from '@/hooks/use-page-title'
+import { usePageMeta } from '@/hooks/use-page-meta'
 import { getErrorMessage } from '@/lib/errors'
 
 /**
@@ -9,7 +9,11 @@ import { getErrorMessage } from '@/lib/errors'
  * inattendue, on affiche un message clair au lieu d'une page blanche.
  */
 export function RouteErrorPage() {
-  usePageTitle('Erreur inattendue')
+  usePageMeta({
+    title: 'Erreur inattendue',
+    description: "Une erreur inattendue s'est produite. Rechargez la page ou revenez à l'accueil.",
+    noindex: true,
+  })
   const error = useRouteError()
 
   return (

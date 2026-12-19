@@ -211,7 +211,7 @@ function SkillFormDialog({ skill, categories, onClose }: SkillFormDialogProps) {
           )}
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="icon"
@@ -270,7 +270,7 @@ function SkillFormDialog({ skill, categories, onClose }: SkillFormDialogProps) {
           />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="sort_order"
