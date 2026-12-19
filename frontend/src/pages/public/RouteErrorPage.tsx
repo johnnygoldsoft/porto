@@ -17,8 +17,12 @@ export function RouteErrorPage() {
   const error = useRouteError()
 
   return (
-    <main className="flex min-h-svh items-center justify-center bg-background px-4 py-16">
-      <div className="w-full max-w-lg space-y-6 text-center">
+    <main className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-background px-4 py-16">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="ambient-orb absolute -top-24 right-[8%] size-72 rounded-full bg-destructive/10 blur-3xl" />
+        <div className="ambient-orb absolute -bottom-28 left-[6%] size-64 rounded-full bg-primary/10 blur-3xl [animation-delay:-6s] [animation-duration:22s]" />
+      </div>
+      <div className="enter-stagger w-full max-w-lg space-y-6 text-center">
         <span className="mx-auto flex size-12 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
           <AlertTriangle className="size-6" aria-hidden="true" />
         </span>

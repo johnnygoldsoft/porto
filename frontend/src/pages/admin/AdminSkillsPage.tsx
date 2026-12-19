@@ -380,7 +380,7 @@ export function AdminSkillsPage() {
       ) : null}
 
       {isPending ? (
-        <div className="space-y-4" aria-busy="true" aria-label="Chargement des compétences">
+        <div className="list-enter space-y-4" aria-busy="true" aria-label="Chargement des compétences">
           <Skeleton className="h-40 rounded-xl" />
           <Skeleton className="h-40 rounded-xl" />
         </div>
@@ -418,7 +418,7 @@ export function AdminSkillsPage() {
                   </div>
                 </CardHeader>
                 <CardContent className="p-0">
-                  <ul className="divide-y divide-border">
+                  <ul className="list-enter divide-y divide-border">
                     {group.skills.map((skill) => {
                       const isToggling =
                         updateSkill.isPending && updateSkill.variables?.id === skill.id
@@ -426,7 +426,7 @@ export function AdminSkillsPage() {
                       return (
                         <li
                           key={skill.id}
-                          className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+                          className="flex flex-col gap-3 px-4 py-3 transition-colors duration-200 hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between sm:px-6"
                         >
                           <div className="flex min-w-0 items-start gap-3">
                             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">

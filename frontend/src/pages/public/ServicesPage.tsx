@@ -5,6 +5,7 @@ import { QueryError } from '@/components/feedback/QueryError'
 import { CtaBanner } from '@/components/public/CtaBanner'
 import { ServiceCard } from '@/components/public/ServiceCard'
 import { PageHeader } from '@/components/shared/PageHeader'
+import { Reveal } from '@/components/shared/Reveal'
 import { SectionDisabled } from '@/components/shared/SectionDisabled'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { Card } from '@/components/ui/card'
@@ -110,8 +111,14 @@ export function ServicesPage() {
                     description="Des prestations concrètes, du développement d’applications à l’administration système."
                   />
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {services.map((service) => (
-                      <ServiceCard key={service.id} service={service} />
+                    {services.map((service, index) => (
+                      <Reveal
+                        key={service.id}
+                        delay={Math.min(index * 80, 240)}
+                        className="h-full"
+                      >
+                        <ServiceCard service={service} />
+                      </Reveal>
                     ))}
                   </div>
                 </section>
@@ -126,12 +133,15 @@ export function ServicesPage() {
                     description="Ces informations sont fournies à titre indicatif et peuvent être ajustées selon la nature et l’ampleur du projet."
                   />
 
-                  <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Reveal as="dl" delay={80} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {terms.map((definition) => {
                       const value = settings.collaboration_terms[definition.key]
 
                       return (
-                        <Card key={definition.key} className="h-full gap-3 p-5 shadow-soft sm:p-6">
+                        <Card
+                          key={definition.key}
+                          className="h-full gap-3 p-5 shadow-soft transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/15 hover:shadow-lifted motion-reduce:hover:translate-y-0 sm:p-6"
+                        >
                           <dt className="flex items-center gap-3 text-base font-semibold text-foreground">
                             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
                               <definition.icon className="size-4" aria-hidden="true" />
@@ -144,7 +154,7 @@ export function ServicesPage() {
                         </Card>
                       )
                     })}
-                  </dl>
+                  </Reveal>
 
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     Les délais et modalités présentés sont donnés à titre indicatif et ne

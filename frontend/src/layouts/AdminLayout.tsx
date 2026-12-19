@@ -95,8 +95,12 @@ export function AdminLayout() {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" asChild>
-                <Link to="/admin" className="gap-2.5">
-                  <BrandMark name={siteName} logoUrl={portfolio?.settings.logo_url} />
+                <Link to="/admin" className="group gap-2.5">
+                  <BrandMark
+                    name={siteName}
+                    logoUrl={portfolio?.settings.logo_url}
+                    className="transition-transform duration-300 ease-out group-hover:-rotate-3 group-hover:scale-105 motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
+                  />
                   <div className="grid min-w-0 flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
                     <span className="truncate text-sm font-semibold">{siteName}</span>
                     <span className="truncate text-xs text-muted-foreground">Administration</span>
@@ -118,7 +122,11 @@ export function AdminLayout() {
                   return (
                     <SidebarMenuItem key={item.to}>
                       <SidebarMenuButton asChild isActive={active} tooltip={item.title}>
-                        <NavLink to={item.to} end={item.end} className="gap-2.5">
+                        <NavLink
+                          to={item.to}
+                          end={item.end}
+                          className="relative gap-2.5 after:absolute after:inset-y-1.5 after:left-0 after:w-[3px] after:rounded-r-full after:bg-sidebar-primary after:opacity-0 after:transition-opacity after:duration-200 data-[active=true]:after:opacity-100"
+                        >
                           <item.icon aria-hidden="true" />
                           <span>{item.title}</span>
                         </NavLink>
@@ -147,7 +155,7 @@ export function AdminLayout() {
       </Sidebar>
 
       <SidebarInset tabIndex={-1} className="focus:outline-none">
-        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-2 border-b border-border bg-background px-4 sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur-md transition-colors duration-300 supports-[backdrop-filter]:bg-background/85 sm:px-6">
           <SidebarTrigger className="-ml-1" aria-label="Afficher ou masquer la navigation" />
           <Separator orientation="vertical" className="mx-1 data-[orientation=vertical]:h-5" />
 
@@ -203,7 +211,10 @@ export function AdminLayout() {
 
         <div className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
           <Suspense fallback={<PageLoader label="Chargement de la page…" className="min-h-[50svh]" />}>
-            <Outlet />
+            {/* Transition d'entrée rejouée à chaque changement de page d'administration. */}
+            <div key={location.pathname} className="page-enter">
+              <Outlet />
+            </div>
           </Suspense>
         </div>
       </SidebarInset>

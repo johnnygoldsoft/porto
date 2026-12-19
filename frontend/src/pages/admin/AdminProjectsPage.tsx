@@ -68,7 +68,7 @@ const DEFAULT_FILTERS: ProjectsFilterState = {
 
 function ProjectsSkeleton() {
   return (
-    <div className="space-y-4" aria-busy="true" aria-label="Chargement des projets">
+    <div className="list-enter space-y-4" aria-busy="true" aria-label="Chargement des projets">
       <Skeleton className="h-56 rounded-xl" />
       <Skeleton className="h-24 rounded-xl" />
       <Skeleton className="h-24 rounded-xl" />
@@ -199,7 +199,7 @@ export function AdminProjectsPage() {
         }
       />
 
-      <Card className="mb-5 shadow-soft">
+      <Card className="animate-enter-up mb-5 shadow-soft">
         <CardContent className="px-4 py-4 sm:px-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             <div className="space-y-1.5 md:col-span-2">
@@ -313,7 +313,7 @@ export function AdminProjectsPage() {
         <div className="space-y-4">
           <Card className="gap-0 overflow-hidden py-0 shadow-soft">
             <CardContent className="p-0">
-              <ul className="divide-y divide-border">
+              <ul className="list-enter divide-y divide-border">
                 {projects.map((project) => {
                   const isPublishing =
                     publishProject.isPending && publishProject.variables?.id === project.id
@@ -324,7 +324,7 @@ export function AdminProjectsPage() {
                   return (
                     <li
                       key={project.id}
-                      className="flex flex-col gap-4 px-4 py-4 sm:px-6 xl:flex-row xl:items-center xl:justify-between"
+                      className="group flex flex-col gap-4 px-4 py-4 transition-colors duration-200 hover:bg-muted/40 sm:px-6 xl:flex-row xl:items-center xl:justify-between"
                     >
                       <div className="flex min-w-0 items-start gap-4">
                         {project.cover_image_url ? (
@@ -333,7 +333,7 @@ export function AdminProjectsPage() {
                             alt={`Couverture de ${project.title}`}
                             loading="lazy"
                             decoding="async"
-                            className="hidden aspect-[16/10] w-28 shrink-0 rounded-lg border border-border object-cover sm:block"
+                            className="hidden aspect-[16/10] w-28 shrink-0 rounded-lg border border-border object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:block motion-reduce:group-hover:scale-100"
                           />
                         ) : (
                           <span className="hidden aspect-[16/10] w-28 shrink-0 items-center justify-center rounded-lg border border-dashed border-border bg-muted/30 text-muted-foreground sm:flex">

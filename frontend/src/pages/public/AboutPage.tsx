@@ -20,6 +20,7 @@ import { GitHubIcon, LinkedInIcon } from '@/components/shared/SocialIcons'
 import { RichText } from '@/components/shared/RichText'
 import { SectionDisabled } from '@/components/shared/SectionDisabled'
 import { SectionHeading } from '@/components/shared/SectionHeading'
+import { Reveal } from '@/components/shared/Reveal'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -164,19 +165,21 @@ export function AboutPage() {
       <section className="section-padding" aria-labelledby="about-bio-heading">
         <div className="container-page grid items-start gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
           <div className="min-w-0 space-y-10">
-            <Card className="gap-5 p-6 shadow-soft sm:p-8">
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-primary">Présentation</p>
-                <h2 id="about-bio-heading" className="text-2xl">
-                  Parcours et approche de travail
-                </h2>
-              </div>
-              {profile.biography ? (
-                <RichText content={profile.biography} />
-              ) : (
-                <p className="text-base leading-relaxed text-muted-foreground">{profile.short_bio}</p>
-              )}
-            </Card>
+            <Reveal>
+              <Card className="gap-5 p-6 shadow-soft sm:p-8">
+                <div className="space-y-2">
+                  <p className="text-sm font-medium text-primary">Présentation</p>
+                  <h2 id="about-bio-heading" className="text-2xl">
+                    Parcours et approche de travail
+                  </h2>
+                </div>
+                {profile.biography ? (
+                  <RichText content={profile.biography} />
+                ) : (
+                  <p className="text-base leading-relaxed text-muted-foreground">{profile.short_bio}</p>
+                )}
+              </Card>
+            </Reveal>
 
             <section aria-labelledby="about-values-heading" className="space-y-6">
               <SectionHeading
@@ -185,11 +188,16 @@ export function AboutPage() {
                 title="Ce qui guide chaque projet"
               />
               <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {VALUES.map((value) => (
-                  <li key={value.title}>
-                    <Card className="h-full gap-3 p-5 shadow-soft">
+                {VALUES.map((value, index) => (
+                  <Reveal
+                    as="li"
+                    key={value.title}
+                    delay={Math.min(index * 60, 240)}
+                    className="h-full"
+                  >
+                    <Card className="group h-full gap-3 p-5 shadow-soft transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/15 hover:shadow-lifted motion-reduce:hover:translate-y-0">
                       <div className="flex items-center gap-3">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100">
                           <value.icon className="size-4" aria-hidden="true" />
                         </span>
                         <h3 className="text-base font-semibold">{value.title}</h3>
@@ -198,38 +206,39 @@ export function AboutPage() {
                         {value.description}
                       </p>
                     </Card>
-                  </li>
+                  </Reveal>
                 ))}
               </ul>
             </section>
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-24">
-            <Card className="gap-5 p-6 shadow-soft">
-              <div className="flex items-center gap-4">
-                {profile.avatar_url ? (
-                  <img
-                    src={profile.avatar_url}
-                    alt={`Portrait de ${profile.full_name}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-16 shrink-0 rounded-xl border border-border object-cover"
-                  />
-                ) : (
-                  <span
-                    className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xl font-semibold text-primary"
-                    aria-hidden="true"
-                  >
-                    {getInitials(profile.full_name)}
-                  </span>
-                )}
-                <div className="min-w-0">
-                  <p className="font-semibold text-foreground">{profile.full_name}</p>
-                  <p className="truncate text-sm text-muted-foreground">
-                    {profile.professional_name} · {profile.brand_name}
-                  </p>
+            <Reveal delay={100}>
+              <Card className="gap-5 p-6 shadow-soft">
+                <div className="flex items-center gap-4">
+                  {profile.avatar_url ? (
+                    <img
+                      src={profile.avatar_url}
+                      alt={`Portrait de ${profile.full_name}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="size-16 shrink-0 rounded-xl border border-border object-cover"
+                    />
+                  ) : (
+                    <span
+                      className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xl font-semibold text-primary"
+                      aria-hidden="true"
+                    >
+                      {getInitials(profile.full_name)}
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-semibold text-foreground">{profile.full_name}</p>
+                    <p className="truncate text-sm text-muted-foreground">
+                      {profile.professional_name} · {profile.brand_name}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
               <p className="text-sm leading-relaxed text-muted-foreground">{profile.headline}</p>
 
@@ -293,30 +302,33 @@ export function AboutPage() {
                   </div>
                 </div>
               ) : null}
-            </Card>
+              </Card>
+            </Reveal>
 
             {experiencesEnabled || educationsEnabled ? (
-              <Card className="gap-3 p-6 shadow-soft">
-                <h2 className="text-base font-semibold">Explorer le parcours</h2>
-                <div className="flex flex-col gap-1">
-                  {experiencesEnabled ? (
-                    <Button asChild variant="ghost" className="justify-between">
-                      <Link to="/experiences">
-                        Expériences professionnelles
-                        <ArrowRight aria-hidden="true" />
-                      </Link>
-                    </Button>
-                  ) : null}
-                  {educationsEnabled ? (
-                    <Button asChild variant="ghost" className="justify-between">
-                      <Link to="/formations">
-                        Formations et certifications
-                        <ArrowRight aria-hidden="true" />
-                      </Link>
-                    </Button>
-                  ) : null}
-                </div>
-              </Card>
+              <Reveal delay={180}>
+                <Card className="gap-3 p-6 shadow-soft">
+                  <h2 className="text-base font-semibold">Explorer le parcours</h2>
+                  <div className="flex flex-col gap-1">
+                    {experiencesEnabled ? (
+                      <Button asChild variant="ghost" className="justify-between">
+                        <Link to="/experiences">
+                          Expériences professionnelles
+                          <ArrowRight aria-hidden="true" />
+                        </Link>
+                      </Button>
+                    ) : null}
+                    {educationsEnabled ? (
+                      <Button asChild variant="ghost" className="justify-between">
+                        <Link to="/formations">
+                          Formations et certifications
+                          <ArrowRight aria-hidden="true" />
+                        </Link>
+                      </Button>
+                    ) : null}
+                  </div>
+                </Card>
+              </Reveal>
             ) : null}
           </aside>
         </div>

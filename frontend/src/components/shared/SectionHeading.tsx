@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Reveal } from '@/components/shared/Reveal'
 import { cn } from '@/lib/utils'
 
 interface SectionHeadingProps {
@@ -21,7 +22,7 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div
+    <Reveal
       className={cn(
         'flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8',
         className,
@@ -37,6 +38,6 @@ export function SectionHeading({
         ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
-    </div>
+    </Reveal>
   )
 }

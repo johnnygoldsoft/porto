@@ -39,10 +39,10 @@ interface StatCardProps {
 
 function StatCard({ title, value, description, icon: Icon }: StatCardProps) {
   return (
-    <Card className="gap-4 py-5 shadow-soft">
+    <Card className="group gap-4 py-5 shadow-soft transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/15 hover:shadow-lifted motion-reduce:hover:translate-y-0">
       <CardHeader className="flex flex-row items-center justify-between gap-2 px-5">
         <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100">
           <Icon className="size-4" aria-hidden="true" />
         </span>
       </CardHeader>
@@ -123,7 +123,7 @@ export function DashboardPage() {
 
       {data ? (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="list-enter grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <StatCard
               title="Projets"
               value={data.projects.total}
@@ -162,7 +162,7 @@ export function DashboardPage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="list-enter grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card className="gap-4 shadow-soft">
               <CardHeader className="px-5 sm:px-6">
                 <CardTitle>Derniers messages reçus</CardTitle>
@@ -176,7 +176,7 @@ export function DashboardPage() {
                     Aucun message reçu pour le moment.
                   </div>
                 ) : (
-                  <ul className="divide-y divide-border">
+                  <ul className="list-enter divide-y divide-border">
                     {data.recent_messages.map((message) => (
                       <li key={message.id}>
                         <Link
@@ -238,7 +238,7 @@ export function DashboardPage() {
                     Aucun projet enregistré pour le moment.
                   </div>
                 ) : (
-                  <ul className="divide-y divide-border">
+                  <ul className="list-enter divide-y divide-border">
                     {data.recent_projects.map((project) => (
                       <li key={project.id}>
                         <Link

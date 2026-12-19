@@ -3,6 +3,7 @@ import type { ComponentType } from 'react'
 import { QueryError } from '@/components/feedback/QueryError'
 import { ContactForm } from '@/components/public/ContactForm'
 import { PageHeader } from '@/components/shared/PageHeader'
+import { Reveal } from '@/components/shared/Reveal'
 import { SectionDisabled } from '@/components/shared/SectionDisabled'
 import { GitHubIcon, LinkedInIcon } from '@/components/shared/SocialIcons'
 import { Button } from '@/components/ui/button'
@@ -106,7 +107,7 @@ export function ContactPage() {
           }
         >
           {profile ? (
-            <aside className="space-y-6">
+            <Reveal as="aside" delay={60} className="space-y-6">
               <Card className="gap-5 p-6 shadow-soft">
                 <div className="space-y-1.5">
                   <h2 className="text-xl">Coordonnées</h2>
@@ -213,27 +214,29 @@ export function ContactPage() {
                   </div>
                 ) : null}
               </Card>
-            </aside>
+            </Reveal>
           ) : (
-            <p className="mb-6 rounded-xl border border-border bg-card px-5 py-4 text-sm text-muted-foreground shadow-soft">
+            <p className="animate-enter-up mb-6 rounded-xl border border-border bg-card px-5 py-4 text-sm text-muted-foreground shadow-soft">
               Les coordonnées directes ne sont pas encore renseignées, mais vous pouvez déjà
               m&apos;écrire avec le formulaire ci-dessous.
             </p>
           )}
 
-          <Card className="shadow-soft">
-            <CardHeader>
-              <CardTitle>
-                <h2 className="text-xl">Envoyer un message</h2>
-              </CardTitle>
-              <CardDescription>
-                Remplissez le formulaire ci-dessous pour m&apos;écrire directement depuis le site.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ContactForm />
-            </CardContent>
-          </Card>
+          <Reveal delay={140}>
+            <Card className="shadow-soft">
+              <CardHeader>
+                <CardTitle>
+                  <h2 className="text-xl">Envoyer un message</h2>
+                </CardTitle>
+                <CardDescription>
+                  Remplissez le formulaire ci-dessous pour m&apos;écrire directement depuis le site.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ContactForm />
+              </CardContent>
+            </Card>
+          </Reveal>
         </div>
       </section>
     </>

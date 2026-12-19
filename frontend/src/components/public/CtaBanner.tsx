@@ -1,5 +1,6 @@
 import { MessageCircle, Send } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Reveal } from '@/components/shared/Reveal'
 import { Button } from '@/components/ui/button'
 import { usePortfolio } from '@/features/portfolio/hooks'
 import { buildWhatsAppUrl } from '@/lib/format'
@@ -37,12 +38,12 @@ export function CtaBanner({
 
   return (
     <section className={cn('pb-16 sm:pb-20 lg:pb-24', className)} aria-labelledby="cta-heading">
-      <div className="container-page">
-        <div className="relative overflow-hidden rounded-2xl border border-border bg-card px-6 py-10 shadow-soft sm:px-10 sm:py-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-20 size-64 rounded-full bg-primary/10 blur-3xl"
-          />
+      <Reveal className="container-page">
+        <div className="relative isolate overflow-hidden rounded-2xl border border-border bg-card px-6 py-10 shadow-soft sm:px-10 sm:py-12">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+            <div className="ambient-orb absolute -top-24 -right-20 size-64 rounded-full bg-primary/10 blur-3xl" />
+            <div className="ambient-orb absolute -bottom-28 -left-16 size-56 rounded-full bg-accent-foreground/[0.08] blur-3xl [animation-delay:-6s] [animation-duration:21s]" />
+          </div>
 
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl space-y-3">
@@ -70,7 +71,7 @@ export function CtaBanner({
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

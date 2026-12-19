@@ -4,6 +4,7 @@ import { QueryError } from '@/components/feedback/QueryError'
 import { CtaBanner } from '@/components/public/CtaBanner'
 import { AppIcon } from '@/components/shared/AppIcon'
 import { PageHeader } from '@/components/shared/PageHeader'
+import { Reveal } from '@/components/shared/Reveal'
 import { SectionDisabled } from '@/components/shared/SectionDisabled'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -86,7 +87,7 @@ export function SkillsPage() {
                     <a
                       key={group.category}
                       href={`#${slugify(group.category)}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
+                      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-[color,border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-accent/40 hover:text-foreground motion-reduce:hover:translate-y-0"
                     >
                       {group.category}
                       <span className="text-xs text-muted-foreground">{group.skills.length}</span>
@@ -96,18 +97,20 @@ export function SkillsPage() {
               ) : null}
 
               <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
-                {groups.map((group) => {
+                {groups.map((group, index) => {
                   const CategoryIcon = getCategoryIcon(group.category)
                   const headingId = `${slugify(group.category)}-title`
 
                   return (
-                    <section
+                    <Reveal
+                      as="section"
                       key={group.category}
                       id={slugify(group.category)}
                       aria-labelledby={headingId}
+                      delay={Math.min(index * 70, 280)}
                       className="scroll-mt-24"
                     >
-                      <Card className="gap-5 p-6 shadow-soft">
+                      <Card className="gap-5 p-6 shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-primary/15 hover:shadow-lifted">
                         <div className="flex items-center gap-3">
                           <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
                             <CategoryIcon className="size-5" aria-hidden="true" />
@@ -127,7 +130,7 @@ export function SkillsPage() {
                           {group.skills.map((skill) => (
                             <li
                               key={skill.id}
-                              className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 text-sm"
+                              className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 text-sm transition-colors duration-200 hover:border-primary/25 hover:bg-accent/40"
                             >
                               {skill.icon ? (
                                 <AppIcon name={skill.icon} className="size-4 shrink-0 text-primary" />
@@ -142,7 +145,7 @@ export function SkillsPage() {
                           ))}
                         </ul>
                       </Card>
-                    </section>
+                    </Reveal>
                   )
                 })}
               </div>

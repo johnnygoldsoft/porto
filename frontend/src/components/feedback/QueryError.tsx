@@ -16,7 +16,7 @@ export function QueryError({ error, onRetry, title = 'Chargement impossible', cl
     <div
       role="alert"
       className={cn(
-        'flex flex-col items-start gap-4 rounded-xl border border-destructive/25 bg-destructive/5 p-5 sm:flex-row sm:items-center sm:justify-between',
+        'animate-enter-up flex flex-col items-start gap-4 rounded-xl border border-destructive/25 bg-destructive/5 p-5 sm:flex-row sm:items-center sm:justify-between',
         className,
       )}
     >

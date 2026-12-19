@@ -4,6 +4,7 @@ import { EmptyState } from '@/components/feedback/EmptyState'
 import { QueryError } from '@/components/feedback/QueryError'
 import { CtaBanner } from '@/components/public/CtaBanner'
 import { PageHeader } from '@/components/shared/PageHeader'
+import { Reveal } from '@/components/shared/Reveal'
 import { SectionDisabled } from '@/components/shared/SectionDisabled'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { Button } from '@/components/ui/button'
@@ -43,17 +44,22 @@ function EducationGroup({ id, title, description, icon: Icon, items, emptyLabel 
       />
 
       {items.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border bg-card px-5 py-6 text-sm text-muted-foreground">
+        <p className="animate-enter-fade rounded-xl border border-dashed border-border bg-card px-5 py-6 text-sm text-muted-foreground">
           {emptyLabel}
         </p>
       ) : (
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {items.map((item) => {
+          {items.map((item, index) => {
             const period = formatPeriod(item.start_date, item.end_date)
 
             return (
-              <li key={item.id}>
-                <Card className="h-full gap-3 p-5 shadow-soft sm:p-6">
+              <Reveal
+                as="li"
+                key={item.id}
+                delay={Math.min(index * 70, 280)}
+                className="h-full"
+              >
+                <Card className="h-full gap-3 p-5 shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-primary/15 hover:shadow-lifted sm:p-6">
                   <div className="space-y-1.5">
                     <h3 className="text-base leading-snug">{item.title}</h3>
                     {item.institution ? (
@@ -81,7 +87,7 @@ function EducationGroup({ id, title, description, icon: Icon, items, emptyLabel 
                     </div>
                   ) : null}
                 </Card>
-              </li>
+              </Reveal>
             )
           })}
         </ul>

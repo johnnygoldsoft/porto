@@ -334,7 +334,7 @@ function SettingsForm({ settings }: { settings: SiteSettings }) {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="enter-stagger space-y-6">
         <Card className="shadow-soft">
           <CardHeader className="px-5 sm:px-6">
             <CardTitle>Identité du site</CardTitle>
@@ -629,14 +629,17 @@ function SectionsPanel({ settings }: { settings: SiteSettings }) {
         </CardDescription>
       </CardHeader>
       <CardContent className="px-5 sm:px-6">
-        <ul className="divide-y divide-border">
+        <ul className="list-enter divide-y divide-border">
           {SECTION_ITEMS.map((item) => {
             const enabled = settings.sections_enabled[item.key]
             const isPending =
               toggleSection.isPending && toggleSection.variables?.section === item.key
 
             return (
-              <li key={item.key} className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
+              <li
+                key={item.key}
+                className="flex items-start justify-between gap-4 rounded-md px-2 py-3 transition-colors duration-200 first:pt-2 last:pb-2 hover:bg-muted/30"
+              >
                 <div className="min-w-0 space-y-0.5">
                   <p className="text-sm font-medium">{item.label}</p>
                   <p className="text-xs text-muted-foreground">{item.description}</p>
@@ -679,7 +682,7 @@ export function AdminSettingsPage() {
 
       {isPending ? (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-3" aria-busy="true" aria-label="Chargement des paramètres">
-          <div className="space-y-6 xl:col-span-2">
+          <div className="list-enter space-y-6 xl:col-span-2">
             <Skeleton className="h-48 rounded-xl" />
             <Skeleton className="h-80 rounded-xl" />
             <Skeleton className="h-56 rounded-xl" />

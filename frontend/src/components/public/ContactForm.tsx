@@ -114,7 +114,7 @@ export function ContactForm() {
           <div
             role="status"
             aria-live="polite"
-            className="flex items-start gap-3 rounded-lg border border-success/30 bg-success/10 p-4 text-sm text-foreground"
+            className="animate-enter-up flex items-start gap-3 rounded-lg border border-success/30 bg-success/10 p-4 text-sm text-foreground"
           >
             <CircleCheck className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
             <p>{successMessage}</p>

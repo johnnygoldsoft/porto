@@ -1,4 +1,5 @@
 import { Building2, CalendarDays, MapPin } from 'lucide-react'
+import { Reveal } from '@/components/shared/Reveal'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { formatPeriod } from '@/lib/format'
@@ -19,17 +20,22 @@ export function ExperienceTimeline({ items, className }: ExperienceTimelineProps
         className,
       )}
     >
-      {items.map((experience) => {
+      {items.map((experience, index) => {
         const period = formatPeriod(experience.start_date, experience.end_date, experience.is_current)
 
         return (
-          <li key={experience.id} className="relative">
+          <Reveal
+            as="li"
+            key={experience.id}
+            delay={Math.min(index * 80, 320)}
+            className="relative"
+          >
             <span
               aria-hidden="true"
               className="absolute top-6 -left-[calc(1.5rem+7px)] size-3 rounded-full border-2 border-background bg-primary sm:-left-[calc(2rem+7px)]"
             />
 
-            <Card className="gap-3 p-5 shadow-soft sm:p-6">
+            <Card className="gap-3 p-5 shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-primary/15 hover:shadow-lifted sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                 <div className="min-w-0 space-y-1.5">
                   <h3 className="text-lg leading-snug">{experience.position}</h3>
@@ -77,7 +83,7 @@ export function ExperienceTimeline({ items, className }: ExperienceTimelineProps
                 </p>
               ) : null}
             </Card>
-          </li>
+          </Reveal>
         )
       })}
     </ol>

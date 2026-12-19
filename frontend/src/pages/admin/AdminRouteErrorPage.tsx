@@ -12,10 +12,10 @@ export function AdminRouteErrorPage() {
   const error = useRouteError()
 
   return (
-    <div className="mx-auto w-full max-w-2xl py-8">
-      <Card className="shadow-soft">
+    <div className="enter-stagger mx-auto w-full max-w-2xl py-8">
+      <Card className="group shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-primary/15 hover:shadow-lifted">
         <CardHeader>
-          <span className="mb-2 flex size-11 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
+          <span className="mb-2 flex size-11 items-center justify-center rounded-lg bg-destructive/10 text-destructive transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:group-hover:scale-100">
             <AlertTriangle className="size-5" aria-hidden="true" />
           </span>
           <CardTitle>Cette page n&apos;a pas pu être affichée</CardTitle>

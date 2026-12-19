@@ -559,7 +559,7 @@ export function AdminServicesPage() {
           ) : null}
 
           {isPending ? (
-            <div className="space-y-4" aria-busy="true" aria-label="Chargement des services">
+            <div className="list-enter space-y-4" aria-busy="true" aria-label="Chargement des services">
               <Skeleton className="h-32 rounded-xl" />
               <Skeleton className="h-32 rounded-xl" />
             </div>
@@ -582,7 +582,7 @@ export function AdminServicesPage() {
           {!isPending && services.length > 0 ? (
             <Card className="gap-0 overflow-hidden py-0 shadow-soft">
               <CardContent className="p-0">
-                <ul className="divide-y divide-border">
+                <ul className="list-enter divide-y divide-border">
                   {services.map((service) => {
                     const isToggling =
                       updateService.isPending && updateService.variables?.id === service.id
@@ -590,7 +590,7 @@ export function AdminServicesPage() {
                     return (
                       <li
                         key={service.id}
-                        className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-6"
+                        className="flex flex-col gap-3 px-4 py-4 transition-colors duration-200 hover:bg-muted/40 sm:flex-row sm:items-start sm:justify-between sm:px-6"
                       >
                         <div className="flex min-w-0 items-start gap-3">
                           <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">

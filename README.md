@@ -278,6 +278,12 @@ l'administration (accès protégé, connexion/déconnexion, 9 pages × 4 largeur
 dialogues et focus, contrastes). Le back-end est couvert par **49 tests PHPUnit (595
 assertions)** et le style par Laravel Pint.
 
+Les animations ont fait l'objet de **419 vérifications** supplémentaires sur Chrome réel (CDP) :
+révélation au défilement sur toutes les routes publiques à 360/390/768/1280 px sans contenu masqué
+ni débordement, mouvement réduit (public, connexion, dashboard), squelettes et `PageLoader` sous
+latence API simulée, survol des cartes, menu mobile et sidebar (Échap, focus), bascule de thème,
+connexion et 9 pages d'administration à 390 et 1280 px, dialogues ouverts au clavier/focus.
+
 ## SEO, accessibilité et performances
 
 ### SEO
@@ -310,8 +316,20 @@ assertions)** et le style par Laravel Pint.
   `aria-invalid` et focus sur le premier champ invalide ; honeypot masqué et non focalisable.
 - Dialogues Radix avec `aria-modal="true"`, titres/descriptions, piège de focus, fermeture par
   Échap et retour du focus sur le bouton déclencheur (même sans `DialogTrigger`).
-- Contrastes AA vérifiés en thème clair et sombre ; animations neutralisées avec
-  `prefers-reduced-motion` ; thème clair/sombre persistant.
+- Contrastes AA vérifiés en thème clair et sombre ; thème clair/sombre persistant ; mouvement
+  réduit respecté (voir « Animations » ci-dessous).
+
+### Animations
+
+- Système maison sans dépendance (`src/index.css` + `components/shared/Reveal.tsx`) : apparitions
+  en cascade (`enter-stagger`, `list-enter`), transitions de page (`page-enter`), révélation au
+  défilement via `IntersectionObserver` (une seule fois), halos d'arrière-plan lents, reflet des
+  squelettes, micro-interactions au survol (cartes, lignes d'administration, boutons, icône de
+  thème), en-tête public sticky qui se compacte au défilement et liens du menu mobile en cascade.
+- `prefers-reduced-motion: reduce` respecté à double niveau : bloc CSS global (durées et délais
+  neutralisés, contenu `.reveal` immédiatement visible, halos et squelettes fixes,
+  `scroll-behavior: auto`) et garde JavaScript dans `Reveal` (aucun observateur créé, affichage
+  immédiat, suivi des changements de préférence).
 
 ### Performances
 
@@ -344,7 +362,7 @@ assertions)** et le style par Laravel Pint.
 | Document | Contenu |
 | -------- | ------- |
 | [`api/README.md`](./api/README.md) | installation, variables `.env`, routes et endpoints, authentification, tests, médias |
-| [`frontend/README.md`](./frontend/README.md) | scripts, structure `src/`, SEO, accessibilité, performances, build |
+| [`frontend/README.md`](./frontend/README.md) | scripts, structure `src/`, SEO, accessibilité, animations, performances, build |
 | [`DEPLOIEMENT_SERVEUR.md`](./DEPLOIEMENT_SERVEUR.md) | déploiement de production sur VPS / serveur dédié (Nginx ou Apache, PHP-FPM, HTTPS, cookies, CORS/Sanctum, checklist, mises à jour) |
 | [`DEPLOIEMENT_CPANEL.md`](./DEPLOIEMENT_CPANEL.md) | déploiement pas à pas sur hébergement mutualisé **cPanel** (sous-domaines, MySQL, PHP, `.env`, `storage:link`, `.htaccess`, build local, sauvegardes, dépannage) |
 | [`CAHIER_DES_CHARGES_PORTFOLIO_JOHNNYGOLDSOFT.md`](./CAHIER_DES_CHARGES_PORTFOLIO_JOHNNYGOLDSOFT.md) | cahier des charges fonctionnel et technique du projet |

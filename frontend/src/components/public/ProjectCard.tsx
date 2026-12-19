@@ -17,7 +17,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
   return (
     <Card
       className={cn(
-        'group h-full gap-0 overflow-hidden p-0 shadow-soft transition-shadow duration-200 hover:shadow-lifted',
+        'group h-full gap-0 overflow-hidden p-0 shadow-soft transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-primary/20 hover:shadow-lifted focus-within:-translate-y-1 focus-within:border-primary/20 focus-within:shadow-lifted motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0',
         className,
       )}
     >
@@ -28,7 +28,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
             alt={`Couverture du projet ${project.title}`}
             loading="lazy"
             decoding="async"
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
           />
         ) : (
           <div
@@ -57,7 +57,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
         </div>
 
         <h3 className="text-lg leading-snug">
-          <Link to={detailUrl} className="rounded-sm transition-colors hover:text-primary">
+          <Link to={detailUrl} className="rounded-sm transition-colors duration-200 hover:text-primary">
             {project.title}
           </Link>
         </h3>
@@ -90,11 +90,14 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
           )}
           <Link
             to={detailUrl}
-            className="inline-flex shrink-0 items-center gap-1 font-medium text-primary transition-colors hover:text-primary/80"
+            className="inline-flex shrink-0 items-center gap-1 font-medium text-primary transition-colors duration-200 hover:text-primary/80"
             aria-label={`Voir le détail du projet ${project.title}`}
           >
             Voir le projet
-            <ArrowRight className="size-4" aria-hidden="true" />
+            <ArrowRight
+              className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>

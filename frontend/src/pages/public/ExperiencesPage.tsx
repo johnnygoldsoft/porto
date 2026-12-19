@@ -17,7 +17,7 @@ function ExperiencesSkeleton() {
     <>
       <PageHeader title="Expériences" description={PAGE_DESCRIPTION} />
       <div
-        className="container-page max-w-3xl space-y-6 py-16 lg:py-24"
+        className="list-enter container-page max-w-3xl space-y-6 py-16 lg:py-24"
         aria-busy="true"
         aria-label="Chargement des expériences"
       >

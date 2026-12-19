@@ -83,7 +83,7 @@ scripts/
   generate-sitemap.mjs  génération du sitemap à partir de l'API
 src/
   app/                  providers (+ FaviconSync), routeur lazy, RouteShell, ScrollToTop
-  components/           ui (shadcn), shared (BrandMark, ThemeToggle, FaviconSync...),
+  components/           ui (shadcn), shared (BrandMark, ThemeToggle, FaviconSync, Reveal...),
                         public (cartes, formulaire de contact...), admin, feedback
                         (PageLoader, QueryError, EmptyState)
   features/             API + hooks TanStack Query par domaine (auth, portfolio, projets...)
@@ -129,6 +129,34 @@ src/
 - **Thème** : clair/sombre persistant (`localStorage`, clé `johnnygoldsoft-theme`).
 - **États** : chargement, vide, erreur (avec « Réessayer ») et succès sur toutes les vues.
 
+## Animations et mouvement
+
+Toutes les animations sont réalisées en CSS et avec `IntersectionObserver`, sans dépendance
+supplémentaire ; elles restent discrètes et ne bloquent jamais l'accès au contenu.
+
+- **Keyframes et classes** (`src/index.css`, préfixe `jg-`) : `animate-enter-up`,
+  `animate-enter-fade`, `animate-scale-in`, `animate-icon-swap`, `page-enter` (transition de route
+  dans `PublicLayout` et `AdminLayout`), `enter-stagger` (cascade sur les enfants directs : hero,
+  en-têtes d'erreur, formulaires admin, connexion), `list-enter` (cascade courte pour les listes et
+  lignes d'administration), `ambient-orb` (halos d'arrière-plan très lents), `skeleton-shimmer`
+  (reflet sur les squelettes de chargement).
+- **Révélation au défilement** (`src/components/shared/Reveal.tsx`) : enveloppe des sections,
+  cartes, timelines et le pied de page ; l'élément apparaît en fondu + léger glissement lors de sa
+  première entrée dans le viewport (`data-revealed="true"`), avec `delay` pour créer une cascade.
+  La prop `as` conserve la balise sémantique (`section`, `article`, `footer`, `ul`...).
+- **Micro-interactions** : élévation et ombre au survol des cartes (projets, services,
+  statistiques), zoom d'image et flèche animée, survol des lignes d'administration, glissement des
+  flèches dans les boutons, rotation de l'icône lors de la bascule de thème, en-tête public sticky
+  qui se compacte (fond translucide + ombre) au défilement, animations d'ouverture des dialogues
+  Radix et des feuilles mobiles, liens du menu mobile en cascade.
+- **États** : squelettes avec reflet (`skeleton-shimmer`), chargement de session (`PageLoader` avec
+  halo et rotation), messages de succès/erreur en fondu, états vides et d'erreur animés.
+- **`prefers-reduced-motion: reduce`** : un bloc CSS global neutralise durées, délais et itérations
+  (animations et transitions ramenées à 0,01 ms, `scroll-behavior: auto`), force `.reveal` visible
+  (`opacity: 1`, `transform: none`) et supprime les animations des halos et des squelettes ; côté
+  JavaScript, `Reveal` n'installe aucun `IntersectionObserver` et affiche immédiatement le contenu
+  (il suit aussi un changement de préférence en direct).
+
 ## Vérifications
 
 ```bash
@@ -143,6 +171,13 @@ responsive 360/390/768/1280 px sans débordement, clavier, contrastes clair/somb
 formulaire de contact, thème, `prefers-reduced-motion`, 404, erreur API avec reprise) et 430 sur
 l'administration (connexion/déconnexion, 9 pages × 4 largeurs, sidebar mobile, dialogues, focus,
 contrastes). Le détail figure dans le README à la racine du projet.
+
+La recette des animations a ajouté **419 vérifications** sur Chrome réel (CDP) : révélation au
+défilement sur toutes les routes publiques à 360/390/768/1280 px (aucun contenu masqué, aucun
+débordement), mouvement réduit (public, connexion, dashboard), squelettes et `PageLoader` sous
+latence API simulée, micro-interaction de survol des cartes, menu mobile et sidebar (Échap, focus),
+bascule de thème, connexion et 9 pages d'administration à 390 et 1280 px, dialogues de création et
+de confirmation ouverts au clavier.
 
 ## Authentification
 

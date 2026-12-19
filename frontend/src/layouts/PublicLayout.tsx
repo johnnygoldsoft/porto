@@ -1,8 +1,9 @@
 import { Globe, Mail, Menu, MessageCircle, Phone } from 'lucide-react'
-import { Suspense, useState, type ComponentType } from 'react'
+import { Suspense, useEffect, useState, type ComponentType } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { PageLoader } from '@/components/feedback/PageLoader'
 import { BrandMark } from '@/components/shared/BrandMark'
+import { Reveal } from '@/components/shared/Reveal'
 import { GitHubIcon, LinkedInIcon } from '@/components/shared/SocialIcons'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
 import { Button } from '@/components/ui/button'
@@ -31,7 +32,17 @@ interface SocialLink {
 export function PublicLayout() {
   const { data: portfolio } = usePortfolio()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
+
+  // Compacte visuellement l'en-tête collant dès que la page défile.
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 8)
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   // Ferme le menu mobile dès que la route change (y compris via le bouton
   // précédent du navigateur), sans effet ni rendu supplémentaire.
@@ -87,15 +98,24 @@ export function PublicLayout() {
         Aller au contenu
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-border bg-background">
+      <header
+        className={cn(
+          'sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 supports-[backdrop-filter]:bg-background/80',
+          scrolled ? 'border-border shadow-soft' : 'border-transparent',
+        )}
+      >
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Link
             to="/"
-            className="flex min-w-0 items-center gap-2.5 rounded-md"
+            className="group flex min-w-0 items-center gap-2.5 rounded-md"
             aria-label={`${siteName} — Accueil`}
           >
-            <BrandMark name={siteName} logoUrl={settings?.logo_url} />
-            <span className="truncate text-base font-semibold tracking-tight text-foreground sm:text-lg">
+            <BrandMark
+              name={siteName}
+              logoUrl={settings?.logo_url}
+              className="transition-transform duration-300 ease-out group-hover:-rotate-3 group-hover:scale-105 motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
+            />
+            <span className="truncate text-base font-semibold tracking-tight text-foreground transition-colors duration-200 group-hover:text-primary sm:text-lg">
               {siteName}
             </span>
           </Link>
@@ -108,7 +128,7 @@ export function PublicLayout() {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground',
+                    'relative whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-[color,background-color] duration-200 hover:bg-accent hover:text-accent-foreground',
                     isActive && 'bg-accent text-accent-foreground',
                   )
                 }
@@ -142,14 +162,15 @@ export function PublicLayout() {
                 </SheetHeader>
 
                 <nav aria-label="Navigation mobile" className="flex flex-col gap-1 px-4">
-                  {visibleNavItems.map((item) => (
+                  {visibleNavItems.map((item, index) => (
                     <NavLink
                       key={item.to}
                       to={item.to}
                       end={item.to === '/'}
+                      style={{ animationDelay: `${100 + index * 40}ms` }}
                       className={({ isActive }) =>
                         cn(
-                          'rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground',
+                          'animate-enter-up rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-accent hover:text-accent-foreground',
                           isActive && 'bg-accent text-accent-foreground',
                         )
                       }
@@ -174,11 +195,14 @@ export function PublicLayout() {
 
       <main id="contenu" tabIndex={-1} className="flex-1 focus:outline-none">
         <Suspense fallback={<PageLoader label="Chargement de la page…" className="min-h-[60svh]" />}>
-          <Outlet />
+          {/* La clé force une petite transition d'entrée à chaque changement de page. */}
+          <div key={location.pathname} className="page-enter">
+            <Outlet />
+          </div>
         </Suspense>
       </main>
 
-      <footer className="border-t border-border bg-card">
+      <Reveal as="footer" className="border-t border-border bg-card">
         <div className="container-page grid gap-10 py-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="max-w-md space-y-3">
             <Link to="/" className="flex items-center gap-2.5 rounded-md">
@@ -265,7 +289,7 @@ export function PublicLayout() {
             <p>{profile?.location ?? 'Portfolio personnel'}</p>
           </div>
         </div>
-      </footer>
+      </Reveal>
     </div>
   )
 }

@@ -334,7 +334,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="enter-stagger space-y-6">
         <Card className="shadow-soft">
           <CardHeader className="px-5 sm:px-6">
             <CardTitle>Identité et présentation</CardTitle>
@@ -804,7 +804,7 @@ export function AdminProfilePage() {
       ) : null}
 
       {isPending ? (
-        <div className="space-y-6" aria-busy="true" aria-label="Chargement du profil">
+        <div className="list-enter space-y-6" aria-busy="true" aria-label="Chargement du profil">
           <Skeleton className="h-72 rounded-xl" />
           <Skeleton className="h-64 rounded-xl" />
           <Skeleton className="h-56 rounded-xl" />

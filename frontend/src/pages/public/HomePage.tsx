@@ -16,6 +16,7 @@ import { ExperienceTimeline } from '@/components/public/ExperienceTimeline'
 import { ProjectCard } from '@/components/public/ProjectCard'
 import { ServiceCard } from '@/components/public/ServiceCard'
 import { SectionHeading } from '@/components/shared/SectionHeading'
+import { Reveal } from '@/components/shared/Reveal'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -129,9 +130,14 @@ export function HomePage() {
   return (
     <>
       {/* Hero : identité, accroche, localisation, disponibilité et appels à l'action */}
-      <section className="border-b border-border">
+      <section className="relative isolate overflow-hidden border-b border-border">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="ambient-orb absolute -top-32 right-[-12%] size-[30rem] rounded-full bg-primary/10 blur-3xl" />
+          <div className="ambient-orb absolute -bottom-40 left-[-12%] size-[24rem] rounded-full bg-accent-foreground/10 blur-3xl [animation-delay:-8s] [animation-duration:23s]" />
+        </div>
+
         <div className="container-page grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:py-24">
-          <div className="min-w-0">
+          <div className="enter-stagger min-w-0">
             <Badge
               variant="secondary"
               className="max-w-full rounded-full px-3 py-1 text-left text-xs leading-snug font-medium whitespace-normal"
@@ -187,7 +193,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="min-w-0">
+          <div className="animate-scale-in min-w-0" style={{ animationDelay: '160ms' }}>
             <Card className="mx-auto w-full max-w-sm gap-0 overflow-hidden border-border p-0 shadow-soft">
               <div className="aspect-[4/5] w-full bg-muted">
                 {profile.avatar_url ? (
@@ -230,24 +236,30 @@ export function HomePage() {
 
             <div className="space-y-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-border bg-card p-5 shadow-soft">
+                <Reveal
+                  delay={80}
+                  className="rounded-xl border border-border bg-card p-5 shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-primary/15 hover:shadow-lifted"
+                >
                   <p className="flex items-center gap-2 text-sm font-medium text-foreground">
                     <MapPin className="size-4 text-primary" aria-hidden="true" />
                     Localisation
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground">{profile.location}</p>
                   <p className="mt-1 text-xs text-muted-foreground">Fuseau horaire : {profile.timezone}</p>
-                </div>
-                <div className="rounded-xl border border-border bg-card p-5 shadow-soft">
+                </Reveal>
+                <Reveal
+                  delay={140}
+                  className="rounded-xl border border-border bg-card p-5 shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-primary/15 hover:shadow-lifted"
+                >
                   <p className="flex items-center gap-2 text-sm font-medium text-foreground">
                     <CircleCheck className="size-4 text-success" aria-hidden="true" />
                     Disponibilité
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground">{profile.availability}</p>
-                </div>
+                </Reveal>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <Reveal delay={200} className="flex flex-wrap gap-3">
                 <Button asChild>
                   <Link to="/a-propos">
                     En savoir plus
@@ -262,7 +274,7 @@ export function HomePage() {
                     </a>
                   </Button>
                 ) : null}
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -288,36 +300,42 @@ export function HomePage() {
             />
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {skillGroups.map((group) => {
+              {skillGroups.map((group, index) => {
                 const Icon = getCategoryIcon(group.category)
                 const preview = group.skills.slice(0, 4)
                 const remaining = group.skills.length - preview.length
 
                 return (
-                  <Card key={group.category} className="gap-4 p-5 shadow-soft">
-                    <div className="flex items-center gap-3">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-                        <Icon className="size-4" aria-hidden="true" />
-                      </span>
-                      <h3 className="text-base leading-tight font-semibold">{group.category}</h3>
-                    </div>
-                    <ul className="flex flex-wrap gap-2">
-                      {preview.map((skill) => (
-                        <li key={skill.id}>
-                          <Badge variant="secondary" className="font-normal">
-                            {skill.name}
-                          </Badge>
-                        </li>
-                      ))}
-                      {remaining > 0 ? (
-                        <li>
-                          <Badge variant="outline" className="font-normal text-muted-foreground">
-                            +{remaining}
-                          </Badge>
-                        </li>
-                      ) : null}
-                    </ul>
-                  </Card>
+                  <Reveal
+                    key={group.category}
+                    delay={Math.min(index * 70, 280)}
+                    className="h-full"
+                  >
+                    <Card className="group h-full gap-4 p-5 shadow-soft transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/15 hover:shadow-lifted motion-reduce:hover:translate-y-0">
+                      <div className="flex items-center gap-3">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:group-hover:scale-100">
+                          <Icon className="size-4" aria-hidden="true" />
+                        </span>
+                        <h3 className="text-base leading-tight font-semibold">{group.category}</h3>
+                      </div>
+                      <ul className="flex flex-wrap gap-2">
+                        {preview.map((skill) => (
+                          <li key={skill.id}>
+                            <Badge variant="secondary" className="font-normal">
+                              {skill.name}
+                            </Badge>
+                          </li>
+                        ))}
+                        {remaining > 0 ? (
+                          <li>
+                            <Badge variant="outline" className="font-normal text-muted-foreground">
+                              +{remaining}
+                            </Badge>
+                          </li>
+                        ) : null}
+                      </ul>
+                    </Card>
+                  </Reveal>
                 )
               })}
             </div>
@@ -348,8 +366,14 @@ export function HomePage() {
 
             {highlightedProjects.length > 0 ? (
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {highlightedProjects.map((project) => (
-                  <ProjectCard key={project.id} project={project} />
+                {highlightedProjects.map((project, index) => (
+                  <Reveal
+                    key={project.id}
+                    delay={Math.min(index * 80, 240)}
+                    className="h-full"
+                  >
+                    <ProjectCard project={project} />
+                  </Reveal>
                 ))}
               </div>
             ) : (
@@ -414,8 +438,14 @@ export function HomePage() {
             />
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((service) => (
-                <ServiceCard key={service.id} service={service} />
+              {services.map((service, index) => (
+                <Reveal
+                  key={service.id}
+                  delay={Math.min(index * 80, 240)}
+                  className="h-full"
+                >
+                  <ServiceCard service={service} />
+                </Reveal>
               ))}
             </div>
           </div>

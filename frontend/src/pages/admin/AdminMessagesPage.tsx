@@ -352,7 +352,7 @@ export function AdminMessagesPage() {
         }
       />
 
-      <Card className="mb-5 shadow-soft">
+      <Card className="animate-enter-up mb-5 shadow-soft">
         <CardContent className="px-4 py-4 sm:px-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             <div className="space-y-1.5 md:col-span-2 xl:col-span-1">
@@ -479,7 +479,7 @@ export function AdminMessagesPage() {
                     <TableHead className="pr-4 text-right sm:pr-6">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody>
+                <TableBody className="list-enter">
                   {messages.map((message) => {
                     const isReadPending =
                       markRead.isPending && markRead.variables?.id === message.id
@@ -489,7 +489,10 @@ export function AdminMessagesPage() {
                     return (
                       <TableRow
                         key={message.id}
-                        className={cn(!message.is_read && 'bg-warning/[0.04]')}
+                        className={cn(
+                          'transition-colors duration-200 hover:bg-muted/40',
+                          !message.is_read && 'bg-warning/[0.04]',
+                        )}
                       >
                         <TableCell className="py-3 pl-4 align-top sm:pl-6">
                           <p className="text-sm font-medium">{message.name}</p>

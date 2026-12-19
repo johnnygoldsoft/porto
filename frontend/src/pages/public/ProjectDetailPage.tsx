@@ -10,6 +10,7 @@ import { Link, useParams } from 'react-router-dom'
 import { QueryError } from '@/components/feedback/QueryError'
 import { CtaBanner } from '@/components/public/CtaBanner'
 import { RichText } from '@/components/shared/RichText'
+import { Reveal } from '@/components/shared/Reveal'
 import { SectionDisabled } from '@/components/shared/SectionDisabled'
 import { GitHubIcon } from '@/components/shared/SocialIcons'
 import { Badge } from '@/components/ui/badge'
@@ -66,7 +67,7 @@ function ProjectDetailSkeleton() {
 function ProjectNotFound() {
   return (
     <section className="section-padding">
-      <div className="container-page flex max-w-2xl flex-col items-start">
+      <div className="container-page enter-stagger flex max-w-2xl flex-col items-start">
         <p className="text-sm font-medium text-primary">Erreur 404</p>
         <h1 className="mt-2 text-3xl sm:text-4xl">Projet introuvable</h1>
         <p className="mt-4 text-muted-foreground">
@@ -156,8 +157,12 @@ export function ProjectDetailPage() {
   return (
     <>
       <article>
-        <header className="border-b border-border bg-card">
-          <div className="container-page py-8 sm:py-12">
+        <header className="relative isolate overflow-hidden border-b border-border bg-card">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+            <div className="ambient-orb absolute -top-28 right-[-8%] size-72 rounded-full bg-primary/10 blur-3xl" />
+            <div className="ambient-orb absolute -bottom-36 left-[8%] size-60 rounded-full bg-accent-foreground/[0.07] blur-3xl [animation-delay:-7s] [animation-duration:22s]" />
+          </div>
+          <div className="container-page enter-stagger relative py-8 sm:py-12">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
@@ -239,24 +244,27 @@ export function ProjectDetailPage() {
         <div className="section-padding">
           <div className="container-page space-y-12">
             {project.cover_image_url ? (
-              <figure className="overflow-hidden rounded-2xl border border-border bg-muted shadow-soft">
+              <Reveal
+                as="figure"
+                className="overflow-hidden rounded-2xl border border-border bg-muted shadow-soft"
+              >
                 <img
                   src={project.cover_image_url}
                   alt={`Couverture du projet ${project.title}`}
                   decoding="async"
                   className="aspect-video w-full object-cover"
                 />
-              </figure>
+              </Reveal>
             ) : null}
 
             <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
               <div className="min-w-0 space-y-12">
-                <section aria-labelledby="project-description-heading" className="space-y-4">
+                <Reveal as="section" aria-labelledby="project-description-heading" className="space-y-4">
                   <h2 id="project-description-heading" className="text-2xl">
                     À propos du projet
                   </h2>
                   <RichText content={project.description} />
-                </section>
+                </Reveal>
 
                 {gallery.length > 0 ? (
                   <section aria-labelledby="project-gallery-heading" className="space-y-4">
@@ -268,22 +276,28 @@ export function ProjectDetailPage() {
                         const caption = image.alt_text?.trim()
 
                         return (
-                          <li key={image.id}>
-                            <figure className="overflow-hidden rounded-xl border border-border bg-muted">
-                              <img
-                                src={image.url}
-                                alt={caption || `Aperçu ${index + 1} du projet ${project.title}`}
-                                loading="lazy"
-                                decoding="async"
-                                className="aspect-video w-full object-cover"
-                              />
+                          <Reveal
+                            as="li"
+                            key={image.id}
+                            delay={Math.min(index * 70, 280)}
+                          >
+                            <figure className="group overflow-hidden rounded-xl border border-border bg-muted">
+                              <div className="overflow-hidden">
+                                <img
+                                  src={image.url}
+                                  alt={caption || `Aperçu ${index + 1} du projet ${project.title}`}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+                                />
+                              </div>
                               {caption ? (
                                 <figcaption className="border-t border-border px-4 py-2.5 text-xs text-muted-foreground">
                                   {caption}
                                 </figcaption>
                               ) : null}
                             </figure>
-                          </li>
+                          </Reveal>
                         )
                       })}
                     </ul>
@@ -292,7 +306,8 @@ export function ProjectDetailPage() {
               </div>
 
               <aside className="lg:sticky lg:top-24">
-                <Card className="gap-5 p-6 shadow-soft">
+                <Reveal delay={80}>
+                  <Card className="gap-5 p-6 shadow-soft">
                   <h2 className="text-base font-semibold">Informations</h2>
 
                   <dl className="space-y-4 text-sm">
@@ -371,7 +386,8 @@ export function ProjectDetailPage() {
                       Retour aux projets
                     </Link>
                   </Button>
-                </Card>
+                  </Card>
+                </Reveal>
               </aside>
             </div>
           </div>

@@ -17,7 +17,10 @@ export function ThemeToggle() {
       title={label}
       onClick={toggleTheme}
     >
-      {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+      {/* La clé change à chaque bascule pour rejouer la petite rotation de l'icône. */}
+      <span key={isDark ? 'sun' : 'moon'} className="animate-icon-swap inline-flex" aria-hidden="true">
+        {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+      </span>
     </Button>
   )
 }

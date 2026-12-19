@@ -103,13 +103,19 @@ export function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-svh flex-col items-center justify-center bg-background px-4 py-12">
-      <div className="absolute right-4 top-4">
+    <div className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-background px-4 py-12">
+      {/* Halos décoratifs animés en arrière-plan (figés si mouvement réduit). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="ambient-orb absolute -top-32 right-[-10%] size-[26rem] rounded-full bg-primary/10 blur-3xl" />
+        <div className="ambient-orb absolute -bottom-36 left-[-12%] size-[22rem] rounded-full bg-accent-foreground/[0.08] blur-3xl [animation-delay:-6s] [animation-duration:22s]" />
+      </div>
+
+      <div className="absolute top-4 right-4">
         <ThemeToggle />
       </div>
 
       <div className="w-full max-w-md space-y-8">
-        <div className="flex flex-col items-center gap-3 text-center">
+        <div className="enter-stagger flex flex-col items-center gap-3 text-center">
           <BrandMark
             name={siteName}
             logoUrl={portfolio?.settings.logo_url}
@@ -124,7 +130,7 @@ export function LoginPage() {
           </div>
         </div>
 
-        <Card className="shadow-soft">
+        <Card className="animate-scale-in shadow-soft" style={{ animationDelay: '120ms' }}>
           <CardContent>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-5">
@@ -169,11 +175,13 @@ export function LoginPage() {
                           aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                           className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-md text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                          {showPassword ? (
-                            <EyeOff className="size-4" aria-hidden="true" />
-                          ) : (
-                            <Eye className="size-4" aria-hidden="true" />
-                          )}
+                          <span
+                            key={showPassword ? 'hide' : 'show'}
+                            className="animate-icon-swap inline-flex"
+                            aria-hidden="true"
+                          >
+                            {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                          </span>
                         </button>
                       </div>
                       <FormMessage />
@@ -184,7 +192,7 @@ export function LoginPage() {
                 {apiError && !hasFieldErrors ? (
                   <p
                     role="alert"
-                    className="rounded-lg border border-destructive/25 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+                    className="animate-enter-fade rounded-lg border border-destructive/25 bg-destructive/5 px-3 py-2 text-sm text-destructive"
                   >
                     {apiError.message}
                   </p>
@@ -208,7 +216,7 @@ export function LoginPage() {
           </CardContent>
         </Card>
 
-        <div className="text-center">
+        <div className="animate-enter-up text-center" style={{ animationDelay: '200ms' }}>
           <Button asChild variant="link" size="sm">
             <Link to="/">
               <ArrowLeft aria-hidden="true" />

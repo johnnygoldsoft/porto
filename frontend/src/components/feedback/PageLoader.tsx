@@ -13,11 +13,15 @@ export function PageLoader({ label = 'Chargement.', className }: PageLoaderProps
       role="status"
       aria-live="polite"
       className={cn(
-        'flex min-h-svh flex-col items-center justify-center gap-3 bg-background text-muted-foreground',
+        'animate-enter-fade flex min-h-svh flex-col items-center justify-center gap-3 bg-background text-muted-foreground',
         className,
       )}
     >
-      <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
+      <span className="relative flex size-11 items-center justify-center" aria-hidden="true">
+        {/* Halo qui pulse doucement derrière l'indicateur (désactivé si mouvement réduit). */}
+        <span className="absolute inset-0 rounded-full bg-primary/10 motion-safe:animate-ping motion-safe:[animation-duration:1.8s]" />
+        <Loader2 className="relative size-6 animate-spin text-primary" aria-hidden="true" />
+      </span>
       <span className="text-sm">{label}</span>
     </div>
   )

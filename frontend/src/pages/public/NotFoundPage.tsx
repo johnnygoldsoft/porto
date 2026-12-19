@@ -11,7 +11,7 @@ export function NotFoundPage() {
 
   return (
     <section className="section-padding">
-      <div className="container-page flex max-w-2xl flex-col items-start">
+      <div className="container-page enter-stagger flex max-w-2xl flex-col items-start">
         <p className="text-sm font-medium text-primary">Erreur 404</p>
         <h1 className="mt-2 text-3xl sm:text-4xl">Cette page n&apos;existe pas</h1>
         <p className="mt-4 text-muted-foreground">

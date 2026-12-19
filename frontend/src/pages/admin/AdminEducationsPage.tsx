@@ -490,7 +490,7 @@ export function AdminEducationsPage() {
       ) : null}
 
       {isPending ? (
-        <div className="space-y-4" aria-busy="true" aria-label="Chargement des formations">
+        <div className="list-enter space-y-4" aria-busy="true" aria-label="Chargement des formations">
           <Skeleton className="h-32 rounded-xl" />
           <Skeleton className="h-32 rounded-xl" />
           <Skeleton className="h-32 rounded-xl" />
@@ -544,7 +544,7 @@ export function AdminEducationsPage() {
           ) : (
             <Card className="gap-0 overflow-hidden py-0 shadow-soft">
               <CardContent className="p-0">
-                <ul className="divide-y divide-border">
+                <ul className="list-enter divide-y divide-border">
                   {filtered.map((education) => {
                     const startLabel = formatPeriodDate(education.start_date)
                     const endLabel = formatPeriodDate(education.end_date)
@@ -553,7 +553,7 @@ export function AdminEducationsPage() {
                     return (
                       <li
                         key={education.id}
-                        className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-6"
+                        className="flex flex-col gap-3 px-4 py-4 transition-colors duration-200 hover:bg-muted/40 sm:flex-row sm:items-start sm:justify-between sm:px-6"
                       >
                         <div className="flex min-w-0 items-start gap-3">
                           <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">

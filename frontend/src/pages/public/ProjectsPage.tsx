@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/feedback/EmptyState'
 import { QueryError } from '@/components/feedback/QueryError'
 import { ProjectCard } from '@/components/public/ProjectCard'
 import { PageHeader } from '@/components/shared/PageHeader'
+import { Reveal } from '@/components/shared/Reveal'
 import { SectionDisabled } from '@/components/shared/SectionDisabled'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -226,7 +227,7 @@ export function ProjectsPage() {
           <div ref={listTopRef} className="scroll-mt-24" />
 
           {showFilters ? (
-            <div className="rounded-xl border border-border bg-card p-4 shadow-soft sm:p-5">
+            <div className="animate-enter-up rounded-xl border border-border bg-card p-4 shadow-soft sm:p-5">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
                 <form role="search" onSubmit={handleSearchSubmit} className="flex-1 space-y-2">
                   <Label htmlFor="projects-search">Rechercher</Label>
@@ -380,13 +381,19 @@ export function ProjectsPage() {
                 <>
                   <div
                     className={cn(
-                      'grid gap-6 transition-opacity sm:grid-cols-2 lg:grid-cols-3',
+                      'grid gap-6 transition-opacity duration-300 sm:grid-cols-2 lg:grid-cols-3',
                       isProjectsFetching && 'opacity-70',
                     )}
                     aria-busy={isProjectsFetching}
                   >
-                    {projectsPage.data.map((project) => (
-                      <ProjectCard key={project.id} project={project} />
+                    {projectsPage.data.map((project, index) => (
+                      <Reveal
+                        key={project.id}
+                        delay={Math.min(index * 60, 300)}
+                        className="h-full"
+                      >
+                        <ProjectCard project={project} />
+                      </Reveal>
                     ))}
                   </div>
 
