@@ -133,5 +133,7 @@ Les fichiers uploadés sont stockés dans `storage/app/public` (dossiers `avatar
 ## Déploiement
 
 La procédure complète de production (variables `.env`, `composer install --no-dev`, migrations,
-`storage:link`, `optimize`, permissions, Nginx, HTTPS/cookies, CORS/Sanctum, checklist) est
-décrite dans la section « Déploiement en production » du [README racine](../README.md).
+`storage:link`, `optimize`, permissions, HTTPS/cookies, CORS/Sanctum, checklist) est décrite dans :
+
+- [`DEPLOIEMENT_SERVEUR.md`](../DEPLOIEMENT_SERVEUR.md) pour un VPS / serveur dédié (Nginx, Apache) ;
+- [`DEPLOIEMENT_CPANEL.md`](../DEPLOIEMENT_CPANEL.md) pour un hébergement mutualisé cPanel.

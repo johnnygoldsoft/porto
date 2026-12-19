@@ -154,5 +154,8 @@ Aucun compte n'est créé automatiquement : utilisez la commande
 ## Build et déploiement
 
 Le détail de la procédure (build avec `VITE_API_URL` de production, `seo:generate` avant build,
-repli SPA, en-têtes de cache et `X-Robots-Tag` pour `/admin`, exemple Nginx/Apache, checklist) se
-trouve dans la section « Déploiement en production » du [README racine](../README.md).
+repli SPA, en-têtes de cache et `X-Robots-Tag` pour `/admin`, checklist) se trouve dans :
+
+- [`DEPLOIEMENT_SERVEUR.md`](../DEPLOIEMENT_SERVEUR.md) pour un VPS / serveur dédié (Nginx, Apache) ;
+- [`DEPLOIEMENT_CPANEL.md`](../DEPLOIEMENT_CPANEL.md) pour un hébergement mutualisé cPanel
+  (dont le `.htaccess` complet du frontend).
